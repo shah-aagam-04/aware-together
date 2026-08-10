@@ -1,2 +1,18 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand: #4b4099;
+    --color-brand-dark: #3c3479;
+    --color-gold: #efcb76;
+    --color-gold-dark: #e6bd57;
+    --color-lilac: #b2a7e1;
+    --color-mint: #c3e4ce;
+}
+
+/* Referenced so @nuxt/fonts provisions Plus Jakarta Sans */
+:root {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
