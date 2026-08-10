@@ -6,62 +6,62 @@ import { eq } from 'drizzle-orm'
 import { auth } from '~~/server/utils/auth'
 
 export default defineEventHandler(async (event) => {
-  const session = await auth.api.getSession({
-    headers: event.headers,
-  })
+    const session = await auth.api.getSession({
+        headers: event.headers,
+    })
 
-  if (!session) {
-    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
-  }
+    if (!session) {
+        throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+    }
 
-  const form = await readMultipartFormData(event)
+    const form = await readMultipartFormData(event)
 
-  if (!form) {
-    throw createError({ statusCode: 400, statusMessage: 'No form data' })
-  }
+    if (!form) {
+        throw createError({ statusCode: 400, statusMessage: 'No form data' })
+    }
 
-  const file = form.find((i) => i.name === 'file')
+    const file = form.find((i) => i.name === 'file')
 
-  if (!file || !file.data) {
-    throw createError({ statusCode: 400, statusMessage: 'File missing' })
-  }
+    if (!file || !file.data) {
+        throw createError({ statusCode: 400, statusMessage: 'File missing' })
+    }
 
-  const dirPath = path.join(
-    process.env.UPLOAD_STORAGE_PATH || 'public/images',
-    'users',
-    session.user.id,
-    'images'
-  )
+    const dirPath = path.join(
+        process.env.UPLOAD_STORAGE_PATH || 'public/images',
+        'users',
+        session.user.id,
+        'images'
+    )
 
-  if (!fs.existsSync(dirPath)) {
-    fs.mkdirSync(dirPath, { recursive: true })
-  }
+    if (!fs.existsSync(dirPath)) {
+        fs.mkdirSync(dirPath, { recursive: true })
+    }
 
-  const randomImageId = crypto.randomUUID()
+    const randomImageId = crypto.randomUUID()
 
-  const filePath = path.join(dirPath, randomImageId)
+    const filePath = path.join(dirPath, randomImageId)
 
-  if (fs.existsSync(filePath)) {
-    throw createError({ statusCode: 400, message: 'Image already exists.' })
-  }
+    if (fs.existsSync(filePath)) {
+        throw createError({ statusCode: 400, message: 'Image already exists.' })
+    }
 
-  await fs.writeFile(filePath, file.data, (err) => {
-    if (err) throw err
-  })
+    await fs.writeFile(filePath, file.data, (err) => {
+        if (err) throw err
+    })
 
-  const imagePath = path.join('users', session.user.id, 'images', randomImageId)
+    const imagePath = path.join('users', session.user.id, 'images', randomImageId)
 
-  const [updatedUser] = await db
-    .update(user)
-    .set({ image: imagePath, updatedAt: new Date() })
-    .where(eq(user.id, session.user.id))
-    .returning()
+    const [updatedUser] = await db
+        .update(user)
+        .set({ image: imagePath, updatedAt: new Date() })
+        .where(eq(user.id, session.user.id))
+        .returning()
 
-  console.log(updatedUser)
+    console.log(updatedUser)
 
-  setResponseStatus(event, 201)
+    setResponseStatus(event, 201)
 
-  return {
-    message: 'Added profile picture to logged in user.',
-  }
+    return {
+        message: 'Added profile picture to logged in user.',
+    }
 })
