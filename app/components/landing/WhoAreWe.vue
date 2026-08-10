@@ -93,11 +93,7 @@
                     to="#"
                     label="Follow us on Instagram"
                     leading-icon="i-lucide-instagram"
-                    class="mt-8 rounded-full px-8 py-3 text-base font-bold text-white hover:opacity-90"
-                    :style="{
-                        backgroundImage:
-                            'linear-gradient(10deg, #facc15 0%, #ef4444 50%, #a855f7 100%)',
-                    }"
+                    class="bg-brand hover:bg-brand-dark mt-8 rounded-full px-8 py-3 text-base font-bold text-white"
                 />
             </div>
         </div>

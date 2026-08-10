@@ -168,8 +168,8 @@ Pick from this scale only — the current codebase has 7 ad-hoc radii; do not ad
 
 | Banned | Why | Current violation |
 |---|---|---|
-| Bright neon / saturated colors | Clashes with calming pastel identity | `WhoAreWe.vue:97-100` yellow→red→purple Instagram button |
-| AI purple→pink gradients (and gradient clichés generally) | Reads generic/AI-generated, off-brand | Same as above |
+| Bright neon / saturated colors | Clashes with calming pastel identity | None ✓ (Instagram button now solid `brand`) |
+| AI purple→pink gradients (and gradient clichés generally) | Reads generic/AI-generated, off-brand | None ✓ |
 | Dark mode | Brand is light, soft, pastel-only | None — `colorMode: false` is correct, keep it |
 | Harsh or instant animation (<150ms or snapping) | Fights "gentle/calming" | Most transitions use Tailwind default 150ms |
 | Comic Sans / joke fonts | Spec explicit; destroys trust | — |
