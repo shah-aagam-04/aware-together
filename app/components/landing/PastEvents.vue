@@ -34,7 +34,7 @@
         <UContainer class="relative flex flex-col gap-12">
             <div class="flex items-end justify-between gap-4">
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-3xl font-bold tracking-tight text-gray-900">Past Events</h2>
+                    <h2 class="text-3xl tracking-tight text-gray-900">Past Events</h2>
                     <p class="text-lg text-gray-600">
                         Relive our recent community workshops and truth-seeking missions.
                     </p>

@@ -34,7 +34,7 @@
         <UContainer class="flex flex-col gap-12">
             <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 <div v-for="col in columns" :key="col.heading" class="flex flex-col gap-4">
-                    <h4 class="text-mint text-lg font-bold">{{ col.heading }}</h4>
+                    <h4 class="text-mint text-lg font-medium">{{ col.heading }}</h4>
                     <p v-if="col.text" class="text-sm text-gray-400">{{ col.text }}</p>
                     <ul v-if="col.links" class="flex flex-col gap-2">
                         <li v-for="link in col.links" :key="link.label">
@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="flex flex-col gap-4">
-                    <h4 class="text-mint text-lg font-bold">Follow</h4>
+                    <h4 class="text-mint text-lg font-medium">Follow</h4>
                     <div class="flex items-center gap-4">
                         <NuxtLink
                             v-for="social in socials"

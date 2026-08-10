@@ -34,7 +34,7 @@
     <section class="bg-[#fdf8ff] px-4 pb-16 sm:px-8">
         <UContainer class="flex max-w-[1120px] flex-col gap-16">
             <div class="flex flex-col items-center gap-2 text-center">
-                <h2 class="text-3xl font-bold tracking-tight text-[#342781] sm:text-4xl">
+                <h2 class="text-3xl tracking-tight text-[#342781] sm:text-4xl">
                     Find Your Role
                 </h2>
                 <p class="text-base text-[#474551]">
@@ -53,7 +53,7 @@
                         <UIcon :name="role.icon" class="size-[18px] text-[#342781]" />
                     </div>
 
-                    <h3 class="pt-2 text-2xl font-semibold text-[#1c1830]">{{ role.title }}</h3>
+                    <h3 class="pt-2 text-2xl text-[#1c1830]">{{ role.title }}</h3>
 
                     <p class="pb-[18px] text-base text-[#474551]">{{ role.description }}</p>
 

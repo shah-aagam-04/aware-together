@@ -36,7 +36,7 @@
             <UButton
                 to="#"
                 label="Donate Now"
-                class="bg-brand hover:bg-brand-dark rounded-full px-6 py-2.5 text-sm font-semibold text-white"
+                class="bg-brand hover:bg-brand-dark rounded-full px-6 py-2.5 text-sm font-medium text-white"
             />
         </UContainer>
     </header>

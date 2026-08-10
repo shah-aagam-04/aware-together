@@ -7,6 +7,12 @@ export default defineNuxtConfig({
     ui: {
         colorMode: false,
     },
+    fonts: {
+        families: [
+            { name: 'DM Serif Display', weights: [400], styles: ['normal', 'italic'] },
+            { name: 'Arima Madurai', weights: [400, 500, 700] },
+        ],
+    },
     vite: {
         optimizeDeps: {
             include: ['better-auth/client/plugins', 'better-auth/vue', 'zod'],

@@ -53,7 +53,7 @@
             >
                 <UIcon name="i-lucide-instagram" class="size-12 text-gray-300" />
             </div>
-            <span class="text-brand text-sm font-semibold">Open on Instagram &rarr;</span>
+            <span class="text-brand text-sm font-medium">Open on Instagram &rarr;</span>
         </a>
     </blockquote>
 </template>

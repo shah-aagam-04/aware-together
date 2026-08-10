@@ -36,7 +36,7 @@
                         v-for="category in blogCategories"
                         :key="category"
                         type="button"
-                        class="rounded-full px-6 py-2 text-sm font-semibold tracking-wide transition-colors"
+                        class="rounded-full px-6 py-2 text-sm font-medium tracking-wide transition-colors"
                         :class="
                             activeCategory === category
                                 ? 'bg-brand text-white'
@@ -50,7 +50,7 @@
 
                 <NuxtLink
                     to="#"
-                    class="hover:border-brand hover:text-brand inline-flex items-center gap-2 self-start rounded-full border border-[#c9c4d3] px-4.25 py-2.25 text-sm font-semibold tracking-wide text-[#474551] transition-colors sm:self-auto"
+                    class="hover:border-brand hover:text-brand inline-flex items-center gap-2 self-start rounded-full border border-[#c9c4d3] px-4.25 py-2.25 text-sm font-medium tracking-wide text-[#474551] transition-colors sm:self-auto"
                 >
                     All News
                     <UIcon name="i-lucide-arrow-right" class="size-3" />
@@ -71,7 +71,7 @@
 
                     <div class="flex flex-col gap-4">
                         <h1
-                            class="text-2xl font-bold tracking-tight text-[#1c1830] sm:text-[32px] sm:leading-10"
+                            class="text-2xl tracking-tight text-[#1c1830] sm:text-[32px] sm:leading-10"
                         >
                             {{ featured.title }}
                         </h1>
@@ -85,7 +85,7 @@
                             <UButton
                                 to="#"
                                 label="Learn More"
-                                class="rounded-full bg-[#1c1830] px-8 py-3 text-sm font-semibold text-[#fdf8ff] hover:bg-[#2a2440]"
+                                class="rounded-full bg-[#1c1830] px-8 py-3 text-sm font-medium text-[#fdf8ff] hover:bg-[#2a2440]"
                             />
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                         </div>
                         <div class="flex min-w-0 flex-1 flex-col justify-between py-1">
                             <h2
-                                class="group-hover:text-brand line-clamp-3 text-xl font-semibold tracking-wide text-[#1c1830] transition-colors sm:text-2xl sm:leading-8"
+                                class="group-hover:text-brand line-clamp-3 text-xl tracking-wide text-[#1c1830] transition-colors sm:text-2xl sm:leading-8"
                             >
                                 {{ post.title }}
                             </h2>

@@ -2,7 +2,8 @@
 @import '@nuxt/ui';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Arima Madurai', ui-sans-serif, system-ui, sans-serif;
 
     --color-brand: #4b4099;
     --color-brand-dark: #3c3479;
@@ -12,7 +13,16 @@
     --color-mint: #c3e4ce;
 }
 
-/* Referenced so @nuxt/fonts provisions Plus Jakarta Sans */
-:root {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+
+    /* DM Serif Display ships in 400 only — heading hierarchy uses size/spacing, never fake-bold */
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-heading);
+        font-weight: 400;
+    }
 }

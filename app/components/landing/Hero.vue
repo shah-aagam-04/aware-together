@@ -13,7 +13,7 @@
         <UContainer class="relative w-full">
             <div class="flex max-w-[672px] flex-col gap-6">
                 <h1
-                    class="text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
+                    class="text-4xl leading-tight tracking-tight text-white sm:text-5xl"
                 >
                     Empowering<br />Communities...
                 </h1>

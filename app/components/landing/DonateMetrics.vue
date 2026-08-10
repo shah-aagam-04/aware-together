@@ -21,7 +21,7 @@
             class="bg-gold mx-auto flex w-full max-w-[1088px] flex-col items-center gap-12 rounded-[40px] p-8 shadow-2xl sm:p-16"
         >
             <div class="flex flex-col items-center gap-4 text-center">
-                <h2 class="text-3xl font-bold tracking-tight text-gray-900">
+                <h2 class="text-3xl tracking-tight text-gray-900">
                     Join the Movement for Truth
                 </h2>
                 <p class="max-w-[768px] text-lg text-gray-900">

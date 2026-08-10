@@ -17,7 +17,7 @@
         <div class="relative grid grid-cols-1 lg:grid-cols-2">
             <!-- Left: text -->
             <div class="bg-lilac/80 flex flex-col justify-center p-10 backdrop-blur-sm lg:p-20">
-                <h2 class="mb-6 text-3xl font-bold tracking-tight text-gray-900">Who Are We?</h2>
+                <h2 class="mb-6 text-3xl tracking-tight text-gray-900">Who Are We?</h2>
                 <p class="max-w-[480px] text-lg leading-relaxed text-gray-900">
                     Aware Together is our amazing student team dedicated to fighting medical
                     misinformation and providing accurate health resources. Our contribution
@@ -30,7 +30,7 @@
             <div
                 class="flex flex-col items-center justify-center bg-white/80 p-10 backdrop-blur-sm lg:p-20"
             >
-                <h3 class="mb-8 text-2xl font-semibold text-gray-900">Join Our Community</h3>
+                <h3 class="mb-8 text-2xl text-gray-900">Join Our Community</h3>
 
                 <!-- Instagram post -->
                 <div

@@ -36,7 +36,7 @@
                     Join Our Journey
                 </p>
                 <div class="relative">
-                    <h1 class="text-brand text-4xl font-extrabold tracking-tight sm:text-5xl">
+                    <h1 class="text-brand text-4xl tracking-tight sm:text-5xl">
                         Upcoming Events
                     </h1>
                     <div
@@ -63,23 +63,23 @@
                     </div>
 
                     <div class="mb-6 flex flex-1 flex-col gap-2">
-                        <h2 class="text-2xl font-semibold text-[#1c1830]">{{ event.title }}</h2>
+                        <h2 class="text-2xl text-[#1c1830]">{{ event.title }}</h2>
                         <p class="text-base text-[#474551]">{{ event.description }}</p>
                         <ul class="mt-2 flex flex-col gap-2">
                             <li
-                                class="flex items-center gap-2 text-sm font-semibold tracking-wide text-[#474551]"
+                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
                             >
                                 <UIcon name="i-lucide-calendar" class="size-[17px] shrink-0" />
                                 {{ event.date }}
                             </li>
                             <li
-                                class="flex items-center gap-2 text-sm font-semibold tracking-wide text-[#474551]"
+                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
                             >
                                 <UIcon name="i-lucide-clock" class="size-[17px] shrink-0" />
                                 {{ event.time }}
                             </li>
                             <li
-                                class="flex items-center gap-2 text-sm font-semibold tracking-wide text-[#474551]"
+                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
                             >
                                 <UIcon name="i-lucide-map-pin" class="size-[17px] shrink-0" />
                                 {{ event.location }}
@@ -91,7 +91,7 @@
                         :to="eventPath(event.slug)"
                         label="RSVP"
                         trailing-icon="i-lucide-arrow-right"
-                        class="bg-brand hover:bg-brand-dark w-full justify-center rounded-full py-3 text-sm font-semibold tracking-wide text-white"
+                        class="bg-brand hover:bg-brand-dark w-full justify-center rounded-full py-3 text-sm font-medium tracking-wide text-white"
                     />
                 </article>
             </div>

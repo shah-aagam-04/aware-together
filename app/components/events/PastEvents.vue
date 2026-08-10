@@ -39,7 +39,7 @@
                     Our Impact
                 </p>
                 <div class="relative">
-                    <h2 class="text-brand text-4xl font-extrabold tracking-tight sm:text-5xl">
+                    <h2 class="text-brand text-4xl tracking-tight sm:text-5xl">
                         Past Events
                     </h2>
                     <div
@@ -85,7 +85,7 @@
                         to="#"
                         label="Learn More"
                         variant="outline"
-                        class="border-brand text-brand hover:bg-brand mt-6 w-full justify-center rounded-full border-2 py-2.5 text-sm font-semibold tracking-wide hover:text-white"
+                        class="border-brand text-brand hover:bg-brand mt-6 w-full justify-center rounded-full border-2 py-2.5 text-sm font-medium tracking-wide hover:text-white"
                     />
                 </article>
             </div>

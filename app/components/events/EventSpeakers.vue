@@ -16,7 +16,7 @@
                     <UIcon name="i-lucide-users" class="size-4" />
                     Featured Panel
                 </span>
-                <h2 class="text-brand text-3xl font-bold tracking-tight">Meet Your Speakers</h2>
+                <h2 class="text-brand text-3xl tracking-tight">Meet Your Speakers</h2>
             </div>
 
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -33,8 +33,8 @@
                         />
                     </div>
                     <div class="flex flex-col p-6">
-                        <h3 class="text-2xl font-semibold text-[#1c1830]">{{ speaker.name }}</h3>
-                        <p class="mt-1 text-sm font-semibold tracking-wide text-[#61578b]">
+                        <h3 class="text-2xl text-[#1c1830]">{{ speaker.name }}</h3>
+                        <p class="mt-1 text-sm font-medium tracking-wide text-[#61578b]">
                             {{ speaker.role }}
                         </p>
                         <p class="mt-3 text-base leading-relaxed text-[#474551]">
@@ -42,7 +42,7 @@
                         </p>
                         <NuxtLink
                             to="#"
-                            class="mt-4 inline-flex items-center gap-1 text-sm font-semibold tracking-wide text-[#342781] hover:underline"
+                            class="mt-4 inline-flex items-center gap-1 text-sm font-medium tracking-wide text-[#342781] hover:underline"
                         >
                             View Profile
                             <UIcon name="i-lucide-arrow-right" class="size-3" />
