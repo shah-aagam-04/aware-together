@@ -71,17 +71,17 @@ The brand must balance two forces: **playful softness** (approachable, calming, 
 
 | Role | Font | Weights | Fallback |
 |---|---|---|---|
-| **Headings / Display** | **DM Serif Display** | 400, 400 italic | `Georgia, 'Times New Roman', serif` |
+| **Headings / Display** | **Fraunces** | 400, 400 italic, 600 | `Georgia, 'Times New Roman', serif` |
 | **Body / UI** | **Arima Madurai** | 400, 500, 700 | `ui-sans-serif, system-ui, sans-serif` |
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Arima+Madurai:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Arima+Madurai:wght@400;500;700&display=swap');
 ```
 
-**Why this pairing:** DM Serif Display is a playful, high-contrast serif — warm and editorial rather than corporate — which carries the whimsical-organic personality in headlines. Arima Madurai's rounded, soft letterforms keep long body copy calm and friendly. Both are open-licensed Google Fonts.
+**Why this pairing:** Fraunces is a variable old-style serif — warm, slightly wonky, and editorial rather than corporate — which carries the whimsical-organic personality in headlines, and its real 600 weight gives headings presence without synthesis. Arima Madurai's rounded, soft letterforms keep long body copy calm and friendly. Both are open-licensed Google Fonts.
 
 **Rules:**
-1. DM Serif Display ships in **400 only** — build heading hierarchy with **size and spacing, never fake-bold** (`font-weight: 700` on it synthesizes ugly smear). Use italic sparingly for emphasis or pull quotes.
+1. Headings ship in **Fraunces 600** (variable — no synthesized weights; only 400/400i/600 are loaded, so never use others). Use italic (400) sparingly for emphasis or pull quotes.
 2. Body text is Arima Madurai 400; 500 for labels/nav; 700 for strong emphasis only.
 3. Headings and body must **never** render in the same family.
 4. Never Comic Sans, never handwritten/cursive fonts for anything but a one-word accent.
@@ -90,16 +90,17 @@ The brand must balance two forces: **playful softness** (approachable, calming, 
 
 | Style | Font | Size / line-height | Weight |
 |---|---|---|---|
-| Display | DM Serif Display | 48px / 1.15 | 400 |
-| H1 | DM Serif Display | 40px / 1.2 | 400 |
-| H2 | DM Serif Display | 32px / 1.25 | 400 |
-| H3 | DM Serif Display | 24px / 1.3 | 400 |
+| Display | Fraunces | 48px / 1.15 | 600 |
+| H1 | Fraunces | 40px / 1.2 | 600 |
+| H2 | Fraunces | 32px / 1.25 | 600 |
+| H3 | Fraunces | 24px / 1.3 | 600 |
 | H4 / Eyebrow | Arima Madurai | 20px / 1.4 | 500, `brand` color, may use `tracking-wide` |
 | Body large | Arima Madurai | 18px / 1.6 | 400 |
 | Body | Arima Madurai | 16px / 1.7 | 400 |
 | Small / caption | Arima Madurai | 14px / 1.5 | 400–500 |
 
 - Body text **never below 16px** on mobile (prevents iOS auto-zoom); captions ≥12px.
+- The app renders at **150% root font-size** (`html { font-size: 150% }` in `main.css`), so every rem-based utility renders 1.5× the nominal sizes in this table — e.g. a 16px body computes to 24px. Sizes here are the design scale; the root multiplier is the delivery mechanism.
 - Line length: 60–75 characters on desktop, 35–60 on mobile.
 - On small screens (<640px), Display/H1 may step down one rung (48→40, 40→32).
 
@@ -215,7 +216,7 @@ Target state for `app/assets/css/main.css` (`@theme`) and `app/app.config.ts`:
 | `gold-dark` | `--color-gold-dark` | `bg-gold-dark` (hover) | ✅ exists (`main.css:10`) |
 | `background` | `--color-background` | `bg-background` | ✅ token exists (`main.css`) — hardcoded `bg-[#fdf8ff]` ×12 still to migrate |
 | `ink` / `body` / `muted` | `--color-ink` / `--color-body` / `--color-muted` | `text-ink` … | ✅ tokens exist (`main.css`) — hardcoded hexes still to migrate |
-| Heading font | `--font-heading` (`'DM Serif Display', Georgia, serif`) | `font-heading` | ✅ exists; applied to `h1`–`h3` in base layer |
+| Heading font | `--font-heading` (`'Fraunces', Georgia, serif`) | `font-heading` | ✅ exists; applied to `h1`–`h3` in base layer at weight 600 |
 | Body font | `--font-sans` (`'Arima Madurai', …`) | `font-sans` | ✅ exists; applied to `body` in base layer |
 | Shadows | `--shadow-soft-sm/md/lg` | `shadow-soft-*` | ✅ tokens exist (`main.css`) — Tailwind defaults still to migrate |
 | Motion | `--default-transition-duration: 250ms` | all `transition-*` | ✅ exists — all transitions now default to 250ms |

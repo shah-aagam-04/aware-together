@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     },
     fonts: {
         families: [
-            { name: 'DM Serif Display', weights: [400], styles: ['normal', 'italic'] },
+            { name: 'Fraunces', weights: [400, 600], styles: ['normal', 'italic'] },
             { name: 'Arima Madurai', weights: [400, 500, 700] },
         ],
     },

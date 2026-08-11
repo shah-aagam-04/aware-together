@@ -2,7 +2,7 @@
 @import '@nuxt/ui';
 
 @theme {
-    --font-heading: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
     --font-sans: 'Arima Madurai', ui-sans-serif, system-ui, sans-serif;
 
     --color-brand: #4b4099;
@@ -24,15 +24,20 @@
 }
 
 @layer base {
+    /* 1.5x global scale — rem-based utilities render at 24px root */
+    html {
+        font-size: 150%;
+    }
+
     body {
         font-family: var(--font-sans);
     }
 
-    /* DM Serif Display ships in 400 only — heading hierarchy uses size/spacing, never fake-bold */
+    /* Fraunces is variable — headings use its real 600 weight; never synthesized bold */
     h1,
     h2,
     h3 {
         font-family: var(--font-heading);
-        font-weight: 400;
+        font-weight: 600;
     }
 }
