@@ -7,8 +7,8 @@
 </script>
 
 <template>
-    <section class="px-4 pb-16 sm:px-8 lg:px-20">
-        <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
+    <section class="pb-16">
+        <UContainer class="flex flex-col gap-10">
             <div class="flex flex-col items-center gap-4 text-center">
                 <span
                     class="inline-flex items-center gap-2 rounded-full bg-[#c9ead4] px-4 py-1 text-xs font-bold tracking-wide text-[#304d3d] uppercase"
@@ -23,7 +23,7 @@
                 <article
                     v-for="speaker in event.speakers"
                     :key="speaker.name"
-                    class="overflow-hidden rounded-[32px] border border-[#c9c4d3]/20 bg-[#f7f1ff] shadow-sm"
+                    class="shadow-soft-md overflow-hidden rounded-lg border border-[#c9c4d3]/20 bg-[#f7f1ff]"
                 >
                     <div class="aspect-square w-full overflow-hidden">
                         <img
@@ -50,6 +50,6 @@
                     </div>
                 </article>
             </div>
-        </div>
+        </UContainer>
     </section>
 </template>

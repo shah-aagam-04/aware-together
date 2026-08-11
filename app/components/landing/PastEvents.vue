@@ -82,7 +82,7 @@
                         <div
                             v-for="n in 3"
                             :key="n"
-                            class="aspect-4/5 flex-1 animate-pulse rounded-xl border border-gray-100 bg-white shadow-lg"
+                            class="aspect-4/5 shadow-soft-md flex-1 animate-pulse rounded-md border border-gray-100 bg-white"
                         />
                     </div>
                 </template>

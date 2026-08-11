@@ -29,7 +29,7 @@
     <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Form -->
         <form
-            class="relative overflow-hidden rounded-xl border-t-4 border-[#aeceb9] bg-white px-6 py-11 shadow-sm sm:px-10 lg:col-span-7"
+            class="shadow-soft-md relative overflow-hidden rounded-md border-t-4 border-[#aeceb9] bg-white px-6 py-11 sm:px-10 lg:col-span-7"
             @submit.prevent="onSubmit"
         >
             <div
@@ -95,7 +95,7 @@
                     type="submit"
                     label="Send Message"
                     leading-icon="i-lucide-send"
-                    class="bg-brand hover:bg-brand-dark w-fit rounded-full px-10 py-4 text-base text-white shadow-sm"
+                    class="bg-brand hover:bg-brand-dark w-fit rounded-full px-10 py-4 text-base text-white"
                 />
             </div>
         </form>
@@ -103,7 +103,7 @@
         <!-- Sidebar -->
         <div class="flex flex-col gap-6 lg:col-span-5">
             <div
-                class="flex gap-4 rounded-xl border-t-4 border-[#c9ead4] bg-[#f7f1ff] px-6 pt-7 pb-6 shadow-sm"
+                class="shadow-soft-md flex gap-4 rounded-md border-t-4 border-[#c9ead4] bg-[#f7f1ff] px-6 pt-7 pb-6"
             >
                 <div
                     class="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#e4dfff]"
@@ -124,7 +124,7 @@
             </div>
 
             <div
-                class="flex flex-col gap-4 rounded-xl border-t-4 border-[#cdc2fd] bg-[#f7f1ff] px-6 pt-7 pb-14 shadow-sm"
+                class="shadow-soft-md flex flex-col gap-4 rounded-md border-t-4 border-[#cdc2fd] bg-[#f7f1ff] px-6 pt-7 pb-14"
             >
                 <h3 class="text-base text-[#342781]">Connect Socially</h3>
                 <p class="text-base text-[#474551]">
@@ -135,7 +135,7 @@
                         v-for="social in socials"
                         :key="social.label"
                         :to="social.to"
-                        class="flex items-center gap-4 rounded-lg p-2 transition-colors hover:bg-white/60"
+                        class="flex items-center gap-4 rounded-sm p-2 transition-colors hover:bg-white/60"
                     >
                         <span
                             class="flex size-10 items-center justify-center rounded-full bg-[#e6deff] text-base text-[#564d81]"

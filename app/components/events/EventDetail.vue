@@ -7,7 +7,7 @@
 </script>
 
 <template>
-    <section class="relative overflow-hidden px-4 py-16 sm:px-8 lg:px-20">
+    <section class="relative overflow-hidden py-16">
         <img
             src="/images/events/detail/decor.png"
             alt=""
@@ -15,7 +15,7 @@
             class="pointer-events-none absolute top-[28%] left-1/2 w-1/2 -translate-x-0 opacity-80"
         />
 
-        <div class="relative mx-auto flex w-full max-w-[1120px] flex-col gap-16">
+        <UContainer class="relative flex flex-col gap-16">
             <!-- Hero -->
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
                 <div class="flex flex-col justify-center lg:col-span-7">
@@ -45,7 +45,7 @@
                             to="#register"
                             label="Register Now"
                             trailing-icon="i-lucide-arrow-right"
-                            class="rounded-full bg-[#342781] px-8 py-4 text-sm font-medium tracking-wide text-white shadow-sm hover:bg-[#2a1f6a]"
+                            class="rounded-full bg-[#342781] px-8 py-4 text-sm font-medium tracking-wide text-white hover:bg-[#2a1f6a]"
                         />
                         <div class="flex items-center gap-3">
                             <span
@@ -72,7 +72,7 @@
                 </div>
 
                 <div
-                    class="relative overflow-hidden rounded-[32px] bg-[#f1ebff] shadow-lg lg:col-span-5"
+                    class="shadow-soft-lg relative overflow-hidden rounded-xl bg-[#f1ebff] lg:col-span-5"
                 >
                     <img
                         :src="event.heroImage"
@@ -81,7 +81,7 @@
                     />
                     <div
                         v-if="event.freeEntry"
-                        class="absolute bottom-6 left-6 flex items-center gap-2 rounded-xl border border-white/20 bg-[#fdf8ff]/90 px-4 py-2 shadow-sm backdrop-blur-sm"
+                        class="shadow-soft-sm absolute bottom-6 left-6 flex items-center gap-2 rounded-sm border border-white/20 bg-[#fdf8ff]/90 px-4 py-2 backdrop-blur-sm"
                     >
                         <UIcon name="i-lucide-graduation-cap" class="size-[15px] text-[#365343]" />
                         <span class="text-xs font-bold text-[#365343]">Free Entry</span>
@@ -108,7 +108,7 @@
                     </section>
 
                     <section
-                        class="flex flex-col gap-6 rounded-2xl border border-[#c9c4d3]/20 bg-white p-8 shadow-sm"
+                        class="shadow-soft-md flex flex-col gap-6 rounded-md border border-[#c9c4d3]/20 bg-white p-8"
                     >
                         <h3 class="text-brand text-2xl">Key Takeaways</h3>
                         <ul class="flex flex-col gap-4">
@@ -141,7 +141,7 @@
 
                 <aside class="flex flex-col gap-6 lg:col-span-4">
                     <div
-                        class="rounded-2xl border-t-4 border-[#aeceb9] bg-[#f7f1ff] px-6 pt-7 pb-6 shadow-sm"
+                        class="shadow-soft-md rounded-md border-t-4 border-[#aeceb9] bg-[#f7f1ff] px-6 pt-7 pb-6"
                     >
                         <h3 class="font-sans text-sm font-medium tracking-wide text-[#1c1830] uppercase">
                             Event Details
@@ -188,7 +188,7 @@
 
                     <div
                         id="register"
-                        class="flex flex-col items-center gap-2 rounded-2xl bg-[#e4dfff] p-6 text-center shadow-sm"
+                        class="shadow-soft-md flex flex-col items-center gap-2 rounded-md bg-[#e4dfff] p-6 text-center"
                     >
                         <UIcon name="i-lucide-user-round-check" class="size-7 text-[#342781]" />
                         <h3 class="text-2xl text-[#170065]">Reserve Your Seat</h3>
@@ -206,6 +206,6 @@
                     </div>
                 </aside>
             </div>
-        </div>
+        </UContainer>
     </section>
 </template>

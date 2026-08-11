@@ -1,5 +1,5 @@
 <template>
-    <section class="relative flex min-h-[600px] items-center overflow-hidden">
+    <section class="relative flex min-h-[800px] items-center overflow-hidden">
         <div class="absolute inset-0">
             <img
                 src="/images/landing/hero.png"
@@ -11,7 +11,7 @@
         </div>
 
         <UContainer class="relative w-full">
-            <div class="flex max-w-[672px] flex-col gap-6">
+            <div class="flex max-w-2xl flex-col gap-6">
                 <h1
                     class="text-4xl leading-tight tracking-tight text-white sm:text-5xl"
                 >

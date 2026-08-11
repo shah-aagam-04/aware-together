@@ -50,7 +50,7 @@
 
                 <NuxtLink
                     to="#"
-                    class="hover:border-brand hover:text-brand inline-flex items-center gap-2 self-start rounded-full border border-[#c9c4d3] px-4.25 py-2.25 text-sm font-medium tracking-wide text-[#474551] transition-colors sm:self-auto"
+                    class="hover:border-brand hover:text-brand inline-flex items-center gap-2 self-start rounded-full border border-[#c9c4d3] px-4 py-2 text-sm font-medium tracking-wide text-[#474551] transition-colors sm:self-auto"
                 >
                     All News
                     <UIcon name="i-lucide-arrow-right" class="size-3" />
@@ -61,7 +61,7 @@
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-6">
                 <!-- Featured -->
                 <article v-if="featured" class="flex flex-col gap-6 lg:col-span-8">
-                    <div class="overflow-hidden rounded-xl shadow-sm">
+                    <div class="overflow-hidden rounded-md shadow-soft-md">
                         <img
                             :src="featured.image"
                             :alt="featured.title"
@@ -99,7 +99,7 @@
                         to="#"
                         class="group flex gap-4"
                     >
-                        <div class="size-30 shrink-0 overflow-hidden rounded-lg shadow-sm">
+                        <div class="size-30 shrink-0 overflow-hidden rounded-sm shadow-soft-sm">
                             <img
                                 :src="post.image"
                                 :alt="post.title"

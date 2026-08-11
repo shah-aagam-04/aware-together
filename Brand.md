@@ -128,7 +128,7 @@ Never use Tailwind's default `shadow-*` (neutral-gray umbra reads harsh against 
 | `radius-xl` | 32px | Hero/donate feature cards |
 | `radius-pill` | `9999px` | Buttons, pills, tags |
 
-Pick from this scale only — the current codebase has 7 ad-hoc radii; do not add an eighth.
+Pick from this scale only. Delivered as rem-valued `--radius-*` tokens (nominal px at 16px root; they scale with the 150% root like everything else). `--ui-radius` is pinned to `radius-md` so Nuxt UI primitives (inputs, selects) inherit the scale.
 
 ### 4.3 Motion
 
@@ -186,7 +186,7 @@ Pick from this scale only — the current codebase has 7 ad-hoc radii; do not ad
 1. **Mobile-first**: design and build at 375px first, then scale up through 768 / 1024 / 1440.
 2. **Navigation must work on every viewport** — below `lg` (1024px) a hamburger button opening a drawer/slideover is required. (Today the nav is `hidden lg:flex` with no fallback — the site's most critical bug.)
 3. Touch targets ≥44×44px with ≥8px gaps; primary interactions work on tap, not hover-only.
-4. No fixed-pixel content widths; fluid layouts with one shared container (`max-w-6xl`–`7xl`) instead of per-component max-widths (9 different values exist today).
+4. No fixed-pixel content widths; fluid layouts with one shared container (`UContainer`, `max-w-7xl`) — never per-component max-widths. Text-measure constraints (`max-w-sm`–`3xl`) on prose are fine and stay rem-based so line length survives the root scale.
 5. `min-h-dvh` over `100vh`; test 375px portrait + landscape before shipping.
 6. No horizontal scroll, ever; decorative absolute shapes must be clipped (`overflow-hidden`).
 
@@ -218,7 +218,8 @@ Target state for `app/assets/css/main.css` (`@theme`) and `app/app.config.ts`:
 | `ink` / `body` / `muted` | `--color-ink` / `--color-body` / `--color-muted` | `text-ink` … | ✅ tokens exist (`main.css`) — hardcoded hexes still to migrate |
 | Heading font | `--font-heading` (`'Fraunces', Georgia, serif`) | `font-heading` | ✅ exists; applied to `h1`–`h3` in base layer at weight 600 |
 | Body font | `--font-sans` (`'Arima Madurai', …`) | `font-sans` | ✅ exists; applied to `body` in base layer |
-| Shadows | `--shadow-soft-sm/md/lg` | `shadow-soft-*` | ✅ tokens exist (`main.css`) — Tailwind defaults still to migrate |
+| Shadows | `--shadow-soft-sm/md/lg` | `shadow-soft-*` | ✅ adopted site-wide — Tailwind default shadows retired |
+| Radius | `--radius-sm/md/lg/xl` | `rounded-sm`–`rounded-xl` | ✅ adopted site-wide (rem-valued, nominal px per §4.2) |
 | Motion | `--default-transition-duration: 250ms` | all `transition-*` | ✅ exists — all transitions now default to 250ms |
 | Nuxt UI alias | `app.config.ts` → `ui.colors.primary: 'brand'`, `neutral` → brand-tinted scale | all primitives | ❌ currently `'violet'` / `'slate'` |
 

@@ -21,7 +21,7 @@
             src="/images/events/decor-3.png"
             alt=""
             aria-hidden="true"
-            class="pointer-events-none absolute top-[410px] left-80 size-40 opacity-10"
+            class="pointer-events-none absolute top-100 left-80 size-40 opacity-10"
         />
         <div
             class="bg-brand pointer-events-none absolute top-20 right-20 size-64 rounded-full opacity-30 mix-blend-multiply blur-[32px]"
@@ -32,7 +32,7 @@
 
         <UContainer class="relative flex flex-col gap-10">
             <div class="flex flex-col items-center text-center">
-                <p class="pb-2 text-xs font-bold tracking-[1.2px] text-[#342781] uppercase">
+                <p class="pb-2 text-xs font-bold tracking-wide text-[#342781] uppercase">
                     Join Our Journey
                 </p>
                 <div class="relative">
@@ -49,10 +49,10 @@
                 <article
                     v-for="event in upcomingEvents"
                     :key="event.slug"
-                    class="flex flex-col rounded-3xl border-t-4 bg-[#fdf8ff] p-6 shadow-sm"
+                    class="shadow-soft-md flex flex-col rounded-lg border-t-4 bg-[#fdf8ff] p-6"
                     :class="event.accentClass"
                 >
-                    <div class="relative mb-6 h-48 overflow-hidden rounded-2xl">
+                    <div class="relative mb-6 h-48 overflow-hidden rounded-sm">
                         <img :src="event.image" :alt="event.title" class="size-full object-cover" />
                         <span
                             class="absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold"
@@ -69,19 +69,19 @@
                             <li
                                 class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
                             >
-                                <UIcon name="i-lucide-calendar" class="size-[17px] shrink-0" />
+                                <UIcon name="i-lucide-calendar" class="size-4 shrink-0" />
                                 {{ event.date }}
                             </li>
                             <li
                                 class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
                             >
-                                <UIcon name="i-lucide-clock" class="size-[17px] shrink-0" />
+                                <UIcon name="i-lucide-clock" class="size-4 shrink-0" />
                                 {{ event.time }}
                             </li>
                             <li
                                 class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
                             >
-                                <UIcon name="i-lucide-map-pin" class="size-[17px] shrink-0" />
+                                <UIcon name="i-lucide-map-pin" class="size-4 shrink-0" />
                                 {{ event.location }}
                             </li>
                         </ul>

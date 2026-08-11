@@ -20,10 +20,21 @@
     --shadow-soft-md: 0 4px 16px rgb(75 64 153 / 0.08);
     --shadow-soft-lg: 0 12px 32px rgb(75 64 153 / 0.12);
 
+    /* Brand radius scale (nominal px at 16px root; rem so they follow the 1.5x scale) */
+    --radius-sm: 0.75rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+
     --default-transition-duration: 250ms;
 }
 
 @layer base {
+    :root {
+        /* Nuxt UI primitives (inputs etc.) use the brand input/card radius */
+        --ui-radius: var(--radius-md);
+    }
+
     /* 1.5x global scale — rem-based utilities render at 24px root */
     html {
         font-size: 150%;

@@ -35,7 +35,7 @@
 
         <UContainer class="relative flex flex-col gap-10">
             <div class="flex flex-col items-center text-center">
-                <p class="pb-2 text-xs font-bold tracking-[1.2px] text-[#342781] uppercase">
+                <p class="pb-2 text-xs font-bold tracking-wide text-[#342781] uppercase">
                     Our Impact
                 </p>
                 <div class="relative">
@@ -52,10 +52,10 @@
                 <article
                     v-for="event in events"
                     :key="event.title"
-                    class="flex flex-col justify-between rounded-3xl border border-[#ddd6f7] bg-white p-6 shadow-sm"
+                    class="shadow-soft-md flex flex-col justify-between rounded-lg border border-[#ddd6f7] bg-white p-6"
                 >
                     <div>
-                        <div class="mb-4 h-40 overflow-hidden rounded-2xl">
+                        <div class="mb-4 h-40 overflow-hidden rounded-sm">
                             <img
                                 :src="event.image"
                                 :alt="event.title"

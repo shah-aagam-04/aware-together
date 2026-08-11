@@ -31,8 +31,8 @@
 </script>
 
 <template>
-    <section class="bg-[#fdf8ff] px-4 pb-16 sm:px-8">
-        <UContainer class="flex max-w-[1120px] flex-col gap-16">
+    <section class="bg-[#fdf8ff] pb-16">
+        <UContainer class="flex flex-col gap-16">
             <div class="flex flex-col items-center gap-2 text-center">
                 <h2 class="text-3xl tracking-tight text-[#342781] sm:text-4xl">
                     Find Your Role
@@ -46,7 +46,7 @@
                 <article
                     v-for="role in roles"
                     :key="role.title"
-                    class="flex flex-col gap-2 rounded-xl border-t-4 bg-white px-6 pt-7 pb-6 shadow-sm"
+                    class="shadow-soft-md flex flex-col gap-2 rounded-md border-t-4 bg-white px-6 pt-7 pb-6"
                     :class="role.accentClass"
                 >
                     <div class="flex size-12 items-center justify-center rounded-full bg-[#e6deff]">
@@ -55,7 +55,7 @@
 
                     <h3 class="pt-2 text-2xl text-[#1c1830]">{{ role.title }}</h3>
 
-                    <p class="pb-[18px] text-base text-[#474551]">{{ role.description }}</p>
+                    <p class="pb-5 text-base text-[#474551]">{{ role.description }}</p>
 
                     <span
                         class="w-fit rounded-full px-2 py-1 text-xs font-bold"

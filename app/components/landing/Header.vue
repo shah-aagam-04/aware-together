@@ -10,7 +10,7 @@
 </script>
 
 <template>
-    <header class="sticky top-0 z-50 w-full bg-white shadow-sm">
+    <header class="shadow-soft-sm sticky top-0 z-50 w-full bg-white">
         <UContainer class="flex h-20 items-center justify-between">
             <NuxtLink to="/" class="flex items-center gap-2">
                 <img
