@@ -1,31 +1,34 @@
 <script setup lang="ts">
+    const year = new Date().getFullYear()
+
     const columns = [
         {
-            heading: 'About Us',
-            text: 'Aware Together Team Fighting Medical Misinformation.',
+            heading: 'Aware Together',
+            text: 'A 501(c)(3) nonprofit fighting medical misinformation through community education and fact-checking research.',
         },
         {
-            heading: 'Home',
+            heading: 'Quick Links',
             links: [
-                { label: 'About Us', to: '#' },
-                { label: 'Contact', to: '/contact' },
+                { label: 'Home', to: '/' },
+                { label: 'Events', to: '/events' },
+                { label: 'Get Involved', to: '/get-involved' },
                 { label: 'Blog', to: '/blogs' },
             ],
         },
         {
             heading: 'Contact',
             links: [
-                { label: 'Blog', to: '/blogs' },
-                { label: 'Contact', to: '/contact' },
                 { label: 'Contact Us', to: '/contact' },
+                { label: 'Email Us', to: 'mailto:awaretogether22@gmail.com' },
+                { label: 'Donate', to: '/' },
             ],
         },
     ]
 
     const socials = [
+        { icon: 'i-lucide-instagram', label: 'Instagram' },
         { icon: 'i-lucide-facebook', label: 'Facebook' },
         { icon: 'i-lucide-twitter', label: 'Twitter' },
-        { icon: 'i-lucide-instagram', label: 'Instagram' },
     ]
 </script>
 
@@ -64,8 +67,19 @@
                 </div>
             </div>
 
-            <div class="border-t border-white/10 pt-8 text-center">
-                <p class="text-sm text-muted">© 2023 Aware Together. All rights reserved.</p>
+            <div class="flex flex-col items-center gap-2 border-t border-white/10 pt-8 text-center">
+                <p class="text-sm text-muted">
+                    &copy; {{ year }} Aware Together. All rights reserved.
+                </p>
+                <p class="text-xs text-muted">
+                    Aware Together is a 501(c)(3) nonprofit organization.
+                </p>
+                <NuxtLink
+                    to="#"
+                    class="text-xs text-muted transition-colors hover:text-white"
+                >
+                    Privacy Policy
+                </NuxtLink>
             </div>
         </UContainer>
     </footer>
