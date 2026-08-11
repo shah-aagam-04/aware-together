@@ -28,68 +28,102 @@ import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core'
 import { relations } from 'drizzle-orm'
 
 export const user = sqliteTable('user', {
-  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
-  name: text('name').notNull(),
-  email: text('email').notNull().unique(),
-  emailVerified: integer('emailVerified', { mode: 'boolean' }).notNull().default(false),
-  image: text('image'),
-  createdAt: integer('createdAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-  updatedAt: integer('updatedAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+    id: text('id')
+        .primaryKey()
+        .$defaultFn(() => crypto.randomUUID()),
+    name: text('name').notNull(),
+    email: text('email').notNull().unique(),
+    emailVerified: integer('emailVerified', { mode: 'boolean' }).notNull().default(false),
+    image: text('image'),
+    createdAt: integer('createdAt', { mode: 'timestamp' })
+        .notNull()
+        .$defaultFn(() => new Date()),
+    updatedAt: integer('updatedAt', { mode: 'timestamp' })
+        .notNull()
+        .$defaultFn(() => new Date()),
 })
 
-export const session = sqliteTable('session', {
-  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
-  expiresAt: integer('expiresAt', { mode: 'timestamp' }).notNull(),
-  token: text('token').notNull().unique(),
-  createdAt: integer('createdAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-  updatedAt: integer('updatedAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-  ipAddress: text('ipAddress'),
-  userAgent: text('userAgent'),
-  userId: text('userId').notNull().references(() => user.id, { onDelete: 'cascade' }),
-}, (table) => [
-  index('session_userId_idx').on(table.userId),
-])
+export const session = sqliteTable(
+    'session',
+    {
+        id: text('id')
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        expiresAt: integer('expiresAt', { mode: 'timestamp' }).notNull(),
+        token: text('token').notNull().unique(),
+        createdAt: integer('createdAt', { mode: 'timestamp' })
+            .notNull()
+            .$defaultFn(() => new Date()),
+        updatedAt: integer('updatedAt', { mode: 'timestamp' })
+            .notNull()
+            .$defaultFn(() => new Date()),
+        ipAddress: text('ipAddress'),
+        userAgent: text('userAgent'),
+        userId: text('userId')
+            .notNull()
+            .references(() => user.id, { onDelete: 'cascade' }),
+    },
+    (table) => [index('session_userId_idx').on(table.userId)]
+)
 
-export const account = sqliteTable('account', {
-  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
-  accountId: text('accountId').notNull(),
-  providerId: text('providerId').notNull(),
-  userId: text('userId').notNull().references(() => user.id, { onDelete: 'cascade' }),
-  accessToken: text('accessToken'),
-  refreshToken: text('refreshToken'),
-  idToken: text('idToken'),
-  accessTokenExpiresAt: integer('accessTokenExpiresAt', { mode: 'timestamp' }),
-  refreshTokenExpiresAt: integer('refreshTokenExpiresAt', { mode: 'timestamp' }),
-  scope: text('scope'),
-  password: text('password'),
-  createdAt: integer('createdAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-  updatedAt: integer('updatedAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-}, (table) => [
-  index('account_userId_idx').on(table.userId),
-])
+export const account = sqliteTable(
+    'account',
+    {
+        id: text('id')
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        accountId: text('accountId').notNull(),
+        providerId: text('providerId').notNull(),
+        userId: text('userId')
+            .notNull()
+            .references(() => user.id, { onDelete: 'cascade' }),
+        accessToken: text('accessToken'),
+        refreshToken: text('refreshToken'),
+        idToken: text('idToken'),
+        accessTokenExpiresAt: integer('accessTokenExpiresAt', { mode: 'timestamp' }),
+        refreshTokenExpiresAt: integer('refreshTokenExpiresAt', { mode: 'timestamp' }),
+        scope: text('scope'),
+        password: text('password'),
+        createdAt: integer('createdAt', { mode: 'timestamp' })
+            .notNull()
+            .$defaultFn(() => new Date()),
+        updatedAt: integer('updatedAt', { mode: 'timestamp' })
+            .notNull()
+            .$defaultFn(() => new Date()),
+    },
+    (table) => [index('account_userId_idx').on(table.userId)]
+)
 
-export const verification = sqliteTable('verification', {
-  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
-  identifier: text('identifier').notNull(),
-  value: text('value').notNull(),
-  expiresAt: integer('expiresAt', { mode: 'timestamp' }).notNull(),
-  createdAt: integer('createdAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-  updatedAt: integer('updatedAt', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-}, (table) => [
-  index('verification_identifier_idx').on(table.identifier),
-])
+export const verification = sqliteTable(
+    'verification',
+    {
+        id: text('id')
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        identifier: text('identifier').notNull(),
+        value: text('value').notNull(),
+        expiresAt: integer('expiresAt', { mode: 'timestamp' }).notNull(),
+        createdAt: integer('createdAt', { mode: 'timestamp' })
+            .notNull()
+            .$defaultFn(() => new Date()),
+        updatedAt: integer('updatedAt', { mode: 'timestamp' })
+            .notNull()
+            .$defaultFn(() => new Date()),
+    },
+    (table) => [index('verification_identifier_idx').on(table.identifier)]
+)
 
 export const userRelations = relations(user, ({ many }) => ({
-  sessions: many(session),
-  accounts: many(account),
+    sessions: many(session),
+    accounts: many(account),
 }))
 
 export const sessionRelations = relations(session, ({ one }) => ({
-  user: one(user, { fields: [session.userId], references: [user.id] }),
+    user: one(user, { fields: [session.userId], references: [user.id] }),
 }))
 
 export const accountRelations = relations(account, ({ one }) => ({
-  user: one(user, { fields: [account.userId], references: [user.id] }),
+    user: one(user, { fields: [account.userId], references: [user.id] }),
 }))
 ```
 
@@ -99,12 +133,12 @@ Configure Drizzle Kit in `drizzle.config.ts`:
 import { defineConfig } from 'drizzle-kit'
 
 export default defineConfig({
-  schema: './server/db/schema.ts',
-  out: './drizzle',
-  dialect: 'sqlite',
-  dbCredentials: {
-    url: process.env.DATABASE_URL!,
-  },
+    schema: './server/db/schema.ts',
+    out: './drizzle',
+    dialect: 'sqlite',
+    dbCredentials: {
+        url: process.env.DATABASE_URL!,
+    },
 })
 ```
 
@@ -118,9 +152,9 @@ import { drizzleAdapter } from '@better-auth/drizzle-adapter'
 import { db } from './db'
 
 export const auth = betterAuth({
-  database: drizzleAdapter(db, {
-    provider: 'sqlite',
-  }),
+    database: drizzleAdapter(db, {
+        provider: 'sqlite',
+    }),
 })
 ```
 
@@ -158,29 +192,29 @@ import { emailOTP } from 'better-auth/plugins/email-otp'
 import nodemailer from 'nodemailer'
 
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
+    service: 'gmail',
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+    },
 })
 
 export const auth = betterAuth({
-  database: drizzleAdapter(db, {
-    provider: 'sqlite',
-  }),
-  plugins: [
-    emailOTP({
-      async sendVerificationOTP({ email, otp, type }) {
-        await transporter.sendMail({
-          from: process.env.EMAIL_USER,
-          to: email,
-          subject: 'Your OTP Code',
-          html: `<p>Your OTP code is: <strong>${otp}</strong></p>`,
-        })
-      },
+    database: drizzleAdapter(db, {
+        provider: 'sqlite',
     }),
-  ],
+    plugins: [
+        emailOTP({
+            async sendVerificationOTP({ email, otp, type }) {
+                await transporter.sendMail({
+                    from: process.env.EMAIL_USER,
+                    to: email,
+                    subject: 'Your OTP Code',
+                    html: `<p>Your OTP code is: <strong>${otp}</strong></p>`,
+                })
+            },
+        }),
+    ],
 })
 ```
 
@@ -193,7 +227,7 @@ import { createAuthClient } from 'better-auth/vue'
 import { emailOTPClient } from 'better-auth/client/plugins'
 
 export const authClient = createAuthClient({
-  plugins: [emailOTPClient()],
+    plugins: [emailOTPClient()],
 })
 ```
 
@@ -215,8 +249,8 @@ Send OTP to user:
 
 ```typescript
 const { data, error } = await authClient.emailOtp.sendVerificationOtp({
-  email: 'user@example.com',
-  type: 'sign-in',
+    email: 'user@example.com',
+    type: 'sign-in',
 })
 ```
 
@@ -224,8 +258,8 @@ Verify OTP and sign in:
 
 ```typescript
 const { data, error } = await authClient.signIn.emailOtp({
-  email: 'user@example.com',
-  otp: '123456',
+    email: 'user@example.com',
+    otp: '123456',
 })
 ```
 
@@ -233,11 +267,11 @@ const { data, error } = await authClient.signIn.emailOtp({
 
 ```typescript
 const session = await auth.api.getSession({
-  headers: event.headers,
+    headers: event.headers,
 })
 
 if (!session) {
-  throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
 }
 
 // Use session.user.id for database operations
@@ -249,8 +283,8 @@ if (!session) {
 const { data: session } = await authClient.useSession(useFetch)
 
 if (session.value) {
-  // User is authenticated
-  console.log(session.value.user.id)
+    // User is authenticated
+    console.log(session.value.user.id)
 }
 ```
 
@@ -264,17 +298,17 @@ Create `app/middleware/auth.global.ts`:
 import { authClient } from '../utils/auth-client'
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  const { data: session } = await authClient.useSession(useFetch)
+    const { data: session } = await authClient.useSession(useFetch)
 
-  if (session.value) {
-    if (to.path === '/auth') {
-      return navigateTo('/')
+    if (session.value) {
+        if (to.path === '/auth') {
+            return navigateTo('/')
+        }
+    } else {
+        if (to.path !== '/auth') {
+            return navigateTo('/auth')
+        }
     }
-  } else {
-    if (to.path !== '/auth') {
-      return navigateTo('/auth')
-    }
-  }
 })
 ```
 
@@ -295,16 +329,16 @@ Create dynamic schemas for multi-step authentication:
 import { z } from 'zod'
 
 const schema = computed(() => {
-  if (!isEmailSent.value) {
-    return z.object({
-      email: z.string().email('Invalid email'),
-    })
-  } else {
-    return z.object({
-      email: z.string().email('Invalid email'),
-      otp: z.array(z.string()).length(6, 'Must be 6 digits'),
-    })
-  }
+    if (!isEmailSent.value) {
+        return z.object({
+            email: z.string().email('Invalid email'),
+        })
+    } else {
+        return z.object({
+            email: z.string().email('Invalid email'),
+            otp: z.array(z.string()).length(6, 'Must be 6 digits'),
+        })
+    }
 })
 ```
 
@@ -312,30 +346,30 @@ Handle form submission with typed validation:
 
 ```typescript
 async function handleSubmit(event: FormSubmitEvent<any>) {
-  if (!isEmailSent.value) {
-    const { data, error } = await authClient.emailOtp.sendVerificationOtp({
-      email: state.email,
-      type: 'sign-in',
-    })
+    if (!isEmailSent.value) {
+        const { data, error } = await authClient.emailOtp.sendVerificationOtp({
+            email: state.email,
+            type: 'sign-in',
+        })
 
-    if (error) {
-      toast.add({ title: 'Error', description: error.message, color: 'error' })
+        if (error) {
+            toast.add({ title: 'Error', description: error.message, color: 'error' })
+        } else {
+            isEmailSent.value = true
+            toast.add({ title: 'Success', description: 'OTP sent to your email', color: 'success' })
+        }
     } else {
-      isEmailSent.value = true
-      toast.add({ title: 'Success', description: 'OTP sent to your email', color: 'success' })
-    }
-  } else {
-    const { data, error } = await authClient.signIn.emailOtp({
-      email: state.email,
-      otp: state.otp.join(''),
-    })
+        const { data, error } = await authClient.signIn.emailOtp({
+            email: state.email,
+            otp: state.otp.join(''),
+        })
 
-    if (error) {
-      toast.add({ title: 'Error', description: error.message, color: 'error' })
-    } else {
-      await navigateTo('/', { external: true })
+        if (error) {
+            toast.add({ title: 'Error', description: error.message, color: 'error' })
+        } else {
+            await navigateTo('/', { external: true })
+        }
     }
-  }
 }
 ```
 
@@ -345,8 +379,8 @@ Create reactive OTP state and input:
 
 ```typescript
 const state = reactive({
-  email: '',
-  otp: [] as string[],
+    email: '',
+    otp: [] as string[],
 })
 ```
 
@@ -354,17 +388,17 @@ Render individual digit inputs:
 
 ```vue
 <template>
-  <div class="flex gap-2" v-if="isEmailSent">
-    <UInput
-      v-for="(digit, index) in 6"
-      :key="index"
-      v-model="state.otp[index]"
-      type="text"
-      maxlength="1"
-      class="w-12 text-center"
-      @input="handleOtpInput(index, $event)"
-    />
-  </div>
+    <div class="flex gap-2" v-if="isEmailSent">
+        <UInput
+            v-for="(digit, index) in 6"
+            :key="index"
+            v-model="state.otp[index]"
+            type="text"
+            maxlength="1"
+            class="w-12 text-center"
+            @input="handleOtpInput(index, $event)"
+        />
+    </div>
 </template>
 ```
 
@@ -372,14 +406,14 @@ Handle OTP input navigation:
 
 ```typescript
 function handleOtpInput(index: number, event: Event) {
-  const input = event.target as HTMLInputElement
-  const value = input.value
+    const input = event.target as HTMLInputElement
+    const value = input.value
 
-  // Auto-focus next input
-  if (value && index < 5) {
-    const nextInput = input.parentElement?.children[index + 1] as HTMLInputElement
-    nextInput?.focus()
-  }
+    // Auto-focus next input
+    if (value && index < 5) {
+        const nextInput = input.parentElement?.children[index + 1] as HTMLInputElement
+        nextInput?.focus()
+    }
 }
 ```
 
@@ -390,20 +424,20 @@ Combine authentication with user features:
 ```typescript
 // Protected route requiring authentication
 export default defineEventHandler(async (event) => {
-  const session = await auth.api.getSession({
-    headers: event.headers,
-  })
+    const session = await auth.api.getSession({
+        headers: event.headers,
+    })
 
-  if (!session) {
-    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
-  }
+    if (!session) {
+        throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+    }
 
-  // Use authenticated user ID for user-specific operations
-  const userProfile = await db.query.user.findFirst({
-    where: (user, { eq }) => eq(user.id, session.user.id),
-  })
+    // Use authenticated user ID for user-specific operations
+    const userProfile = await db.query.user.findFirst({
+        where: (user, { eq }) => eq(user.id, session.user.id),
+    })
 
-  return userProfile
+    return userProfile
 })
 ```
 
@@ -411,21 +445,21 @@ File upload with session validation:
 
 ```typescript
 export default defineEventHandler(async (event) => {
-  const session = await auth.api.getSession({
-    headers: event.headers,
-  })
+    const session = await auth.api.getSession({
+        headers: event.headers,
+    })
 
-  if (!session) {
-    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
-  }
+    if (!session) {
+        throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+    }
 
-  // Process file upload for authenticated user
-  const form = await readMultipartFormData(event)
-  const file = form?.find((i) => i.name === 'file')
+    // Process file upload for authenticated user
+    const form = await readMultipartFormData(event)
+    const file = form?.find((i) => i.name === 'file')
 
-  // Store file in user-specific directory
-  const userDir = path.join('uploads', session.user.id)
-  // ... file processing logic
+    // Store file in user-specific directory
+    const userDir = path.join('uploads', session.user.id)
+    // ... file processing logic
 })
 ```
 
@@ -442,16 +476,16 @@ Provide feedback during authentication flow:
 ```typescript
 // Success notification
 toast.add({
-  title: 'Success',
-  description: 'OTP sent to your email',
-  color: 'success',
+    title: 'Success',
+    description: 'OTP sent to your email',
+    color: 'success',
 })
 
 // Error notification
 toast.add({
-  title: 'Error',
-  description: error.message,
-  color: 'error',
+    title: 'Error',
+    description: error.message,
+    color: 'error',
 })
 ```
 
@@ -461,28 +495,28 @@ Create APIs that work for both authenticated and unauthenticated users:
 
 ```typescript
 export default defineEventHandler(async (event) => {
-  // Optional session check
-  const session = await auth.api.getSession({
-    headers: event.headers,
-  })
+    // Optional session check
+    const session = await auth.api.getSession({
+        headers: event.headers,
+    })
 
-  if (session) {
-    // Authenticated user gets full profile
-    return await db.query.user.findFirst({
-      where: (user, { eq }) => eq(user.id, session.user.id),
-      with: { sessions: true, accounts: true },
-    })
-  } else {
-    // Public user gets limited data
-    return await db.query.user.findMany({
-      columns: {
-        id: true,
-        name: true,
-        email: true,
-        emailVerified: true,
-      },
-    })
-  }
+    if (session) {
+        // Authenticated user gets full profile
+        return await db.query.user.findFirst({
+            where: (user, { eq }) => eq(user.id, session.user.id),
+            with: { sessions: true, accounts: true },
+        })
+    } else {
+        // Public user gets limited data
+        return await db.query.user.findMany({
+            columns: {
+                id: true,
+                name: true,
+                email: true,
+                emailVerified: true,
+            },
+        })
+    }
 })
 ```
 
@@ -490,29 +524,29 @@ Conditional data access based on authentication:
 
 ```typescript
 export default defineEventHandler(async (event) => {
-  const session = await auth.api.getSession({
-    headers: event.headers,
-  })
+    const session = await auth.api.getSession({
+        headers: event.headers,
+    })
 
-  const userId = getRouterParam(event, 'id')
+    const userId = getRouterParam(event, 'id')
 
-  // Users can only access their own full profile
-  if (session?.user.id !== userId) {
-    return {
-      id: userId,
-      name: 'Restricted User',
-      // Limited public information
+    // Users can only access their own full profile
+    if (session?.user.id !== userId) {
+        return {
+            id: userId,
+            name: 'Restricted User',
+            // Limited public information
+        }
     }
-  }
 
-  // Full profile for own user
-  return await db.query.user.findFirst({
-    where: (user, { eq }) => eq(user.id, userId),
-    with: {
-      sessions: true,
-      accounts: true,
-      // Add other sensitive fields
-    },
-  })
+    // Full profile for own user
+    return await db.query.user.findFirst({
+        where: (user, { eq }) => eq(user.id, userId),
+        with: {
+            sessions: true,
+            accounts: true,
+            // Add other sensitive fields
+        },
+    })
 })
 ```

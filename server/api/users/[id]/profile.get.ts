@@ -5,29 +5,36 @@ import { user } from '../../../db/schema'
 import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
-  // Auth is enforced by the gateway (server/middleware/auth.ts).
-  const userId = getRouterParam(event, 'id')
+    const session = await auth.api.getSession({
+        headers: event.headers,
+    })
 
-  if (!userId) {
-    throw createError({ statusCode: 400, statusMessage: 'Missing userId' })
-  }
+    if (!session) {
+        throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+    }
 
-  const [record] = await db
-    .select({ image: user.image })
-    .from(user)
-    .where(eq(user.id, userId))
+    const userId = getRouterParam(event, 'id')
 
-  const imagePath = record?.image
+    if (!userId) {
+        throw createError({ statusCode: 400, statusMessage: 'Missing userId' })
+    }
 
-  const filePath = path.join(process.env.UPLOAD_STORAGE_PATH || 'public/images', imagePath || 'null')
+    const [record] = await db.select({ image: user.image }).from(user).where(eq(user.id, userId))
 
-  if (!fs.existsSync(filePath)) {
-    throw createError({ statusCode: 404, statusMessage: 'File not found' })
-  }
+    const imagePath = record?.image
 
-  const fileStream = fs.createReadStream(filePath)
+    const filePath = path.join(
+        process.env.UPLOAD_STORAGE_PATH || 'public/images',
+        imagePath || 'null'
+    )
 
-  setHeader(event, 'Content-Type', 'application/octet-stream')
+    if (!fs.existsSync(filePath)) {
+        throw createError({ statusCode: 404, statusMessage: 'File not found' })
+    }
 
-  return sendStream(event, fileStream)
+    const fileStream = fs.createReadStream(filePath)
+
+    setHeader(event, 'Content-Type', 'application/octet-stream')
+
+    return sendStream(event, fileStream)
 })

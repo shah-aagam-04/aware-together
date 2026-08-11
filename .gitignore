@@ -18,6 +18,12 @@ logs
 .fleet
 .idea
 
+# Local editor and AI tooling configs
+.claude/
+.cursor/
+.vscode/
+claude-code-tresor/
+
 # Local env files
 .env
 .env.*

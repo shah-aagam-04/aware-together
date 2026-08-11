@@ -1,2 +1,85 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
+
+@theme {
+    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Arima Madurai', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand: #4b4099;
+    --color-brand-dark: #3c3479;
+    --color-gold: #efcb76;
+    --color-gold-dark: #e6bd57;
+    --color-lilac: #b2a7e1;
+    --color-mint: #c3e4ce;
+    --color-background: #fdf8ff;
+    --color-ink: #1c1830;
+    --color-body: #474551;
+    --color-muted: #787583;
+
+    --shadow-soft-sm: 0 1px 4px rgb(75 64 153 / 0.06);
+    --shadow-soft-md: 0 4px 16px rgb(75 64 153 / 0.08);
+    --shadow-soft-lg: 0 12px 32px rgb(75 64 153 / 0.12);
+
+    /* Brand radius scale (nominal px at 16px root; rem so they follow the 1.2x scale) */
+    --radius-sm: 0.75rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+
+    --default-transition-duration: 250ms;
+}
+
+/* static: always emitted — the Nuxt UI colors plugin references these at runtime,
+   so tree-shaking them out would leave primary/neutral primitives colorless */
+@theme static {
+    /* Brand purple scale — anchors Nuxt UI primary alias (500 = brand, 600 = brand-dark) */
+    --color-brand-50: #ece9f8;
+    --color-brand-100: #d4cdef;
+    --color-brand-200: #b2a7e1;
+    --color-brand-300: #8f84cc;
+    --color-brand-400: #6a5fb5;
+    --color-brand-500: #4b4099;
+    --color-brand-600: #3c3479;
+    --color-brand-700: #322a66;
+    --color-brand-800: #282154;
+    --color-brand-900: #211b45;
+    --color-brand-950: #1c1830;
+
+    /* Brand-tinted neutrals (never pure gray) — anchors Nuxt UI neutral alias.
+       Named brand-neutral because the colors plugin maps 'neutral' to old-neutral. */
+    --color-brand-neutral-50: #f8f7fa;
+    --color-brand-neutral-100: #efedf2;
+    --color-brand-neutral-200: #e0dee6;
+    --color-brand-neutral-300: #c9c6d2;
+    --color-brand-neutral-400: #a6a3b1;
+    --color-brand-neutral-500: #787583;
+    --color-brand-neutral-600: #5d5a68;
+    --color-brand-neutral-700: #474551;
+    --color-brand-neutral-800: #333040;
+    --color-brand-neutral-900: #252133;
+    --color-brand-neutral-950: #1c1830;
+}
+
+@layer base {
+    :root {
+        /* Nuxt UI primitives (inputs etc.) use the brand input/card radius */
+        --ui-radius: var(--radius-md);
+    }
+
+    /* 1.2x global scale — rem-based utilities render at 19.2px root */
+    html {
+        font-size: 120%;
+    }
+
+    body {
+        font-family: var(--font-sans);
+    }
+
+    /* Fraunces is variable — headings use its real 600 weight; never synthesized bold */
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-heading);
+        font-weight: 600;
+    }
+}

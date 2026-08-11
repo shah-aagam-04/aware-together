@@ -111,22 +111,22 @@ Add the following Secrets and Variables to your repository:
 
 1. **ACTIONS_ROLE_ARN (Secret)**:
 
-   ```yaml
-   arn:aws:iam::YOUR-AWS-ACCOUNT-ID:role/YOUR-ROLE-NAME
-   ```
+    ```yaml
+    arn:aws:iam::YOUR-AWS-ACCOUNT-ID:role/YOUR-ROLE-NAME
+    ```
 
 2. **REPOSITORY (Variable)**:
 
-   ```yaml
-   your-repository-name
-   ```
+    ```yaml
+    your-repository-name
+    ```
 
 Optionally, you may update the AWS region.
 
 3. **AWS Region** (line 26 in `.github/workflows/main.yml`):
-   ```yaml
-   aws-region: your-aws-region
-   ```
+    ```yaml
+    aws-region: your-aws-region
+    ```
 
 ### Required AWS Setup
 
