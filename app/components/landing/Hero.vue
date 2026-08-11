@@ -1,5 +1,5 @@
 <template>
-    <section class="relative flex min-h-[800px] items-center overflow-hidden">
+    <section class="relative flex min-h-[950px] items-center overflow-hidden">
         <div class="absolute inset-0">
             <img
                 src="/images/landing/hero.png"
@@ -7,7 +7,7 @@
                 aria-hidden="true"
                 class="size-full object-cover"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
+            <div class="absolute inset-0 bg-linear-to-r from-black/70 to-black/30" />
         </div>
 
         <UContainer class="relative w-full">
