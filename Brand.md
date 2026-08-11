@@ -47,7 +47,7 @@ The brand must balance two forces: **playful softness** (approachable, calming, 
 2. **Gold is sacred** — at most **one** gold CTA per screen. Never use gold for decoration, backgrounds, or body text; scarcity is what makes the Donate button pop.
 3. **Lilac and mint are background/tint colors**, not text colors (white or ink text on them — see 2.4).
 4. **Never** use raw Tailwind palette classes (`gray-*`, `violet`, `slate`, `indigo`, …) or one-off hex values. If a needed shade is missing, add a token to this file first, then to the theme.
-5. Nuxt UI theme aliases must map to these tokens — currently `primary: 'violet'` / `neutral: 'slate'` in `app.config.ts:4-5`, which is off-brand (see `docs/audit.md`).
+5. Nuxt UI theme aliases map to these tokens — `app.config.ts` sets `primary: 'brand'` and `neutral: 'brand-neutral'`; both 50–950 scales live in `main.css` under `@theme static` (the Nuxt UI colors plugin resolves them at runtime, so they must always be emitted).
 
 ### 2.4 Contrast pairs (WCAG 2.2, computed)
 
@@ -100,7 +100,7 @@ The brand must balance two forces: **playful softness** (approachable, calming, 
 | Small / caption | Arima Madurai | 14px / 1.5 | 400–500 |
 
 - Body text **never below 16px** on mobile (prevents iOS auto-zoom); captions ≥12px.
-- The app renders at **150% root font-size** (`html { font-size: 150% }` in `main.css`), so every rem-based utility renders 1.5× the nominal sizes in this table — e.g. a 16px body computes to 24px. Sizes here are the design scale; the root multiplier is the delivery mechanism.
+- The app renders at **120% root font-size** (`html { font-size: 120% }` in `main.css`), so every rem-based utility renders 1.2× the nominal sizes in this table — e.g. a 16px body computes to 19.2px. Sizes here are the design scale; the root multiplier is the delivery mechanism.
 - Line length: 60–75 characters on desktop, 35–60 on mobile.
 - On small screens (<640px), Display/H1 may step down one rung (48→40, 40→32).
 
@@ -221,7 +221,7 @@ Target state for `app/assets/css/main.css` (`@theme`) and `app/app.config.ts`:
 | Shadows | `--shadow-soft-sm/md/lg` | `shadow-soft-*` | ✅ adopted site-wide — Tailwind default shadows retired |
 | Radius | `--radius-sm/md/lg/xl` | `rounded-sm`–`rounded-xl` | ✅ adopted site-wide (rem-valued, nominal px per §4.2) |
 | Motion | `--default-transition-duration: 250ms` | all `transition-*` | ✅ exists — all transitions now default to 250ms |
-| Nuxt UI alias | `app.config.ts` → `ui.colors.primary: 'brand'`, `neutral` → brand-tinted scale | all primitives | ❌ currently `'violet'` / `'slate'` |
+| Nuxt UI alias | `app.config.ts` → `ui.colors.primary: 'brand'`, `neutral` → brand-tinted scale | all primitives | ✅ `primary: 'brand'` + `neutral: 'brand-neutral'` scales in `main.css` |
 
 Fonts should load via the already-installed `@nuxt/fonts` (self-hosted, `display: swap`) — declare both families in the theme and let the module fetch them; do not add render-blocking `<link>` tags.
 
