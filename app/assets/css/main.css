@@ -15,6 +15,10 @@
     --color-ink: #1c1830;
     --color-body: #474551;
     --color-muted: #787583;
+    --color-surface: #f7f1ff;
+    --color-surface-alt: #e4dfff;
+    --color-border: #c9c4d3;
+    --color-mint-dark: #365343;
 
     --shadow-soft-sm: 0 1px 4px rgb(75 64 153 / 0.06);
     --shadow-soft-md: 0 4px 16px rgb(75 64 153 / 0.08);

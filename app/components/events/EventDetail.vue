@@ -20,12 +20,12 @@
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
                 <div class="flex flex-col justify-center lg:col-span-7">
                     <div
-                        class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium tracking-wide text-[#474551] uppercase"
+                        class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium tracking-wide text-body uppercase"
                     >
                         <span>{{ event.metaDate }}</span>
-                        <span class="size-1 rounded-full bg-[#61578b]" />
+                        <span class="size-1 rounded-full bg-muted" />
                         <span>{{ event.metaTime }}</span>
-                        <span class="size-1 rounded-full bg-[#61578b]" />
+                        <span class="size-1 rounded-full bg-muted" />
                         <span class="inline-flex items-center gap-1">
                             <UIcon name="i-lucide-map-pin" class="size-3.5 shrink-0" />
                             {{ event.metaLocation }}
@@ -36,7 +36,7 @@
                         {{ event.title }}
                     </h1>
 
-                    <p class="mt-6 max-w-2xl text-lg text-[#474551]">
+                    <p class="mt-6 max-w-2xl text-lg text-body">
                         {{ event.heroSummary }}
                     </p>
 
@@ -45,25 +45,25 @@
                             to="#register"
                             label="Register Now"
                             trailing-icon="i-lucide-arrow-right"
-                            class="rounded-full bg-[#342781] px-8 py-4 text-sm font-medium tracking-wide text-white hover:bg-[#2a1f6a]"
+                            class="rounded-full bg-brand px-8 py-4 text-sm font-medium tracking-wide text-white hover:bg-brand-dark"
                         />
                         <div class="flex items-center gap-3">
                             <span
-                                class="pr-2 text-xs font-bold tracking-wide text-[#787583] uppercase"
+                                class="pr-2 text-xs font-bold tracking-wide text-muted uppercase"
                             >
                                 Share
                             </span>
                             <button
                                 type="button"
                                 aria-label="Share"
-                                class="flex size-10 items-center justify-center rounded-full border border-[#c9c4d3] text-[#474551] transition-colors hover:bg-white"
+                                class="flex size-10 items-center justify-center rounded-full border border-[#c9c4d3] text-body transition-colors hover:bg-white"
                             >
                                 <UIcon name="i-lucide-share-2" class="size-4" />
                             </button>
                             <button
                                 type="button"
                                 aria-label="Email"
-                                class="flex size-10 items-center justify-center rounded-full border border-[#c9c4d3] text-[#474551] transition-colors hover:bg-white"
+                                class="flex size-10 items-center justify-center rounded-full border border-[#c9c4d3] text-body transition-colors hover:bg-white"
                             >
                                 <UIcon name="i-lucide-mail" class="size-4" />
                             </button>
@@ -72,7 +72,7 @@
                 </div>
 
                 <div
-                    class="shadow-soft-lg relative overflow-hidden rounded-xl bg-[#f1ebff] lg:col-span-5"
+                    class="shadow-soft-lg relative overflow-hidden rounded-xl bg-surface lg:col-span-5"
                 >
                     <img
                         :src="event.heroImage"
@@ -81,34 +81,34 @@
                     />
                     <div
                         v-if="event.freeEntry"
-                        class="shadow-soft-sm absolute bottom-6 left-6 flex items-center gap-2 rounded-sm border border-white/20 bg-[#fdf8ff]/90 px-4 py-2 backdrop-blur-sm"
+                        class="shadow-soft-sm absolute bottom-6 left-6 flex items-center gap-2 rounded-sm border border-white/20 bg-background/90 px-4 py-2 backdrop-blur-sm"
                     >
-                        <UIcon name="i-lucide-graduation-cap" class="size-[15px] text-[#365343]" />
-                        <span class="text-xs font-bold text-[#365343]">Free Entry</span>
+                        <UIcon name="i-lucide-graduation-cap" class="size-4 text-mint-dark" />
+                        <span class="text-xs font-bold text-mint-dark">Free Entry</span>
                     </div>
                 </div>
             </div>
 
-            <div class="h-px w-full border-t border-[#c9c4d3]/30" />
+            <div class="h-px w-full border-t border-border/30" />
 
             <!-- Details + sidebar -->
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div class="flex flex-col gap-10 lg:col-span-8">
                     <section class="flex flex-col gap-4">
-                        <h2 class="text-2xl text-[#1c1830]">
+                        <h2 class="text-2xl text-ink">
                             {{ event.aboutTitle }}
                         </h2>
                         <p
                             v-for="(paragraph, index) in event.aboutParagraphs"
                             :key="index"
-                            class="text-base text-[#474551]"
+                            class="text-base text-body"
                         >
                             {{ paragraph }}
                         </p>
                     </section>
 
                     <section
-                        class="shadow-soft-md flex flex-col gap-6 rounded-md border border-[#c9c4d3]/20 bg-white p-8"
+                        class="shadow-soft-md flex flex-col gap-6 rounded-md border border-border/20 bg-white p-8"
                     >
                         <h3 class="text-brand text-2xl">Key Takeaways</h3>
                         <ul class="flex flex-col gap-4">
@@ -122,10 +122,10 @@
                                     class="text-brand mt-0.5 size-5 shrink-0"
                                 />
                                 <div>
-                                    <p class="text-sm font-medium tracking-wide text-[#1c1830]">
+                                    <p class="text-sm font-medium tracking-wide text-ink">
                                         {{ takeaway.title }}
                                     </p>
-                                    <p class="text-base text-[#474551]">
+                                    <p class="text-base text-body">
                                         {{ takeaway.description }}
                                     </p>
                                 </div>
@@ -134,16 +134,16 @@
                     </section>
 
                     <section class="flex flex-col gap-4">
-                        <h2 class="text-2xl text-[#1c1830]">Who Should Attend</h2>
-                        <p class="text-base text-[#474551]">{{ event.whoShouldAttend }}</p>
+                        <h2 class="text-2xl text-ink">Who Should Attend</h2>
+                        <p class="text-base text-body">{{ event.whoShouldAttend }}</p>
                     </section>
                 </div>
 
                 <aside class="flex flex-col gap-6 lg:col-span-4">
                     <div
-                        class="shadow-soft-md rounded-md border-t-4 border-[#aeceb9] bg-[#f7f1ff] px-6 pt-7 pb-6"
+                        class="shadow-soft-md rounded-md border-t-4 border-mint bg-surface px-6 pt-7 pb-6"
                     >
-                        <h3 class="font-sans text-sm font-medium tracking-wide text-[#1c1830] uppercase">
+                        <h3 class="font-sans text-sm font-medium tracking-wide text-ink uppercase">
                             Event Details
                         </h3>
                         <ul class="mt-4 flex flex-col gap-4">
@@ -153,8 +153,8 @@
                                     class="text-brand mt-0.5 size-5 shrink-0"
                                 />
                                 <div>
-                                    <p class="text-xs font-bold text-[#787583]">Date</p>
-                                    <p class="text-base text-[#1c1830]">{{ event.detailDate }}</p>
+                                    <p class="text-xs font-bold text-muted">Date</p>
+                                    <p class="text-base text-ink">{{ event.detailDate }}</p>
                                 </div>
                             </li>
                             <li class="flex gap-3">
@@ -163,8 +163,8 @@
                                     class="text-brand mt-0.5 size-5 shrink-0"
                                 />
                                 <div>
-                                    <p class="text-xs font-bold text-[#787583]">Time</p>
-                                    <p class="text-base text-[#1c1830]">{{ event.detailTime }}</p>
+                                    <p class="text-xs font-bold text-muted">Time</p>
+                                    <p class="text-base text-ink">{{ event.detailTime }}</p>
                                 </div>
                             </li>
                             <li class="flex gap-3">
@@ -173,11 +173,11 @@
                                     class="text-brand mt-0.5 size-5 shrink-0"
                                 />
                                 <div>
-                                    <p class="text-xs font-bold text-[#787583]">Location</p>
+                                    <p class="text-xs font-bold text-muted">Location</p>
                                     <p
                                         v-for="line in event.detailLocation"
                                         :key="line"
-                                        class="text-base text-[#1c1830]"
+                                        class="text-base text-ink"
                                     >
                                         {{ line }}
                                     </p>
@@ -188,19 +188,19 @@
 
                     <div
                         id="register"
-                        class="shadow-soft-md flex flex-col items-center gap-2 rounded-md bg-[#e4dfff] p-6 text-center"
+                        class="shadow-soft-md flex flex-col items-center gap-2 rounded-md bg-surface-alt p-6 text-center"
                     >
-                        <UIcon name="i-lucide-user-round-check" class="size-7 text-[#342781]" />
-                        <h3 class="text-2xl text-[#170065]">Reserve Your Seat</h3>
-                        <p class="pb-4 text-base text-[#443992]">
+                        <UIcon name="i-lucide-user-round-check" class="size-7 text-brand" />
+                        <h3 class="text-2xl text-brand">Reserve Your Seat</h3>
+                        <p class="pb-4 text-base text-brand">
                             Space is limited. Secure your spot today.
                         </p>
                         <UButton
                             to="#"
                             :label="event.registerLabel"
-                            class="w-full justify-center rounded-full bg-[#342781] py-3 text-sm font-medium tracking-wide text-white hover:bg-[#2a1f6a]"
+                            class="w-full justify-center rounded-full bg-brand py-3 text-sm font-medium tracking-wide text-white hover:bg-brand-dark"
                         />
-                        <p class="pt-2 text-xs font-bold text-[#443992] opacity-80">
+                        <p class="pt-2 text-xs font-bold text-brand opacity-80">
                             {{ event.registrationCloses }}
                         </p>
                     </div>

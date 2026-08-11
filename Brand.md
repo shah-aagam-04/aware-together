@@ -32,6 +32,10 @@ The brand must balance two forces: **playful softness** (approachable, calming, 
 | `mint` | `#C3E4CE` | **Tertiary** — soft green | Wellness accents, alternating section tints, success-adjacent highlights |
 | `gold` | `#EFCB76` | **CTA** — soft gold | **Reserved for the single primary call-to-action per view** (e.g. Donate) |
 | `background` | `#FDF8FF` | Page background | Default page/section ground — near-white with a lilac whisper |
+| `surface` | `#F7F1FF` | Card surface | Lilac-tinted card/sidebar background |
+| `surface-alt` | `#E4DFFF` | Deeper surface | More saturated surface (icon circles, accent card backs) |
+| `border` | `#C9C4D3` | Borders | Subtle lavender borders and dividers |
+| `mint-dark` | `#365343` | Dark mint | Text/icons on mint backgrounds (badges, tags) |
 
 ### 2.2 Text neutrals (brand-tinted, never pure gray)
 

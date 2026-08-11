@@ -21,7 +21,7 @@
 </script>
 
 <template>
-    <div class="bg-[#fdf8ff]">
+    <div class="bg-background">
         <EventsEventDetail :event="event" />
         <EventsEventAdditionalDetails :event="event" />
         <EventsEventSpeakers :event="event" />

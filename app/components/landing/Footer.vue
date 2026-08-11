@@ -30,17 +30,17 @@
 </script>
 
 <template>
-    <footer class="bg-[#111827] py-12 text-gray-400">
+    <footer class="bg-ink py-12 text-muted">
         <UContainer class="flex flex-col gap-12">
             <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 <div v-for="col in columns" :key="col.heading" class="flex flex-col gap-4">
                     <h4 class="text-mint text-lg font-medium">{{ col.heading }}</h4>
-                    <p v-if="col.text" class="text-sm text-gray-400">{{ col.text }}</p>
+                    <p v-if="col.text" class="text-sm text-muted">{{ col.text }}</p>
                     <ul v-if="col.links" class="flex flex-col gap-2">
                         <li v-for="link in col.links" :key="link.label">
                             <NuxtLink
                                 :to="link.to"
-                                class="text-sm text-gray-400 transition-colors hover:text-white"
+                                class="text-sm text-muted transition-colors hover:text-white"
                             >
                                 {{ link.label }}
                             </NuxtLink>
@@ -56,7 +56,7 @@
                             :key="social.label"
                             to="#"
                             :aria-label="social.label"
-                            class="text-gray-400 transition-colors hover:text-white"
+                            class="text-muted transition-colors hover:text-white"
                         >
                             <UIcon :name="social.icon" class="size-6" />
                         </NuxtLink>
@@ -64,8 +64,8 @@
                 </div>
             </div>
 
-            <div class="border-t border-[#1f2937] pt-8 text-center">
-                <p class="text-sm text-gray-500">© 2023 Aware Together. All rights reserved.</p>
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-sm text-muted">© 2023 Aware Together. All rights reserved.</p>
             </div>
         </UContainer>
     </footer>

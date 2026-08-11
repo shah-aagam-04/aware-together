@@ -9,11 +9,11 @@
                 />
             </div>
 
-            <h1 class="text-3xl tracking-tight text-[#1c1830] sm:text-4xl">
+            <h1 class="text-3xl tracking-tight text-ink sm:text-4xl">
                 Become a Volunteer
             </h1>
 
-            <p class="max-w-2xl text-base text-[#474551]">
+            <p class="max-w-2xl text-base text-body">
                 Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh
                 euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
             </p>
@@ -21,7 +21,7 @@
             <UButton
                 to="#"
                 label="Apply"
-                class="rounded-full bg-[#342781] px-10 py-2 text-sm font-medium tracking-wide text-white hover:bg-[#2a1f6a]"
+                class="rounded-full bg-brand px-10 py-2 text-sm font-medium tracking-wide text-white hover:bg-brand-dark"
             />
         </UContainer>
     </section>

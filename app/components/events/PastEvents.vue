@@ -25,7 +25,7 @@
 </script>
 
 <template>
-    <section class="relative overflow-hidden bg-[#fdf8ff] py-16">
+    <section class="relative overflow-hidden bg-background py-16">
         <img
             src="/images/events/past-bg.png"
             alt=""
@@ -35,7 +35,7 @@
 
         <UContainer class="relative flex flex-col gap-10">
             <div class="flex flex-col items-center text-center">
-                <p class="pb-2 text-xs font-bold tracking-wide text-[#342781] uppercase">
+                <p class="pb-2 text-xs font-bold tracking-wide text-brand uppercase">
                     Our Impact
                 </p>
                 <div class="relative">
@@ -52,7 +52,7 @@
                 <article
                     v-for="event in events"
                     :key="event.title"
-                    class="shadow-soft-md flex flex-col justify-between rounded-lg border border-[#ddd6f7] bg-white p-6"
+                    class="shadow-soft-md flex flex-col justify-between rounded-lg border border-border bg-white p-6"
                 >
                     <div>
                         <div class="mb-4 h-40 overflow-hidden rounded-sm">
@@ -63,10 +63,10 @@
                             />
                         </div>
                         <div class="flex flex-col gap-2">
-                            <h3 class="text-xl text-[#1c1830]">{{ event.title }}</h3>
-                            <p class="text-sm text-[#474551]">{{ event.description }}</p>
+                            <h3 class="text-xl text-ink">{{ event.title }}</h3>
+                            <p class="text-sm text-body">{{ event.description }}</p>
                             <p
-                                class="flex items-center gap-2 pt-2 text-xs font-bold text-[#474551]"
+                                class="flex items-center gap-2 pt-2 text-xs font-bold text-body"
                             >
                                 <UIcon name="i-lucide-calendar" class="size-3 shrink-0" />
                                 {{ event.date }}
@@ -78,7 +78,7 @@
                         v-if="event.buttonVariant === 'solid'"
                         to="#"
                         label="Learn More"
-                        class="bg-mint mt-6 w-full justify-center rounded-full py-2 text-sm font-bold tracking-wide text-[#1f3c2d] hover:bg-[#b5d9c2]"
+                        class="bg-mint mt-6 w-full justify-center rounded-full py-2 text-sm font-bold tracking-wide text-mint-dark hover:bg-mint"
                     />
                     <UButton
                         v-else

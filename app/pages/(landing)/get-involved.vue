@@ -12,7 +12,7 @@
 </script>
 
 <template>
-    <div class="bg-[#fdf8ff]">
+    <div class="bg-background">
         <GetInvolvedVolunteerBanner />
         <GetInvolvedVolunteerRoles />
     </div>

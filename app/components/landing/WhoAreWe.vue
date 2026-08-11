@@ -21,8 +21,8 @@
         <div class="relative grid grid-cols-1 lg:h-full lg:grid-cols-2">
             <!-- Left: text -->
             <div class="bg-lilac/80 flex flex-col justify-center p-10 backdrop-blur-sm lg:p-12">
-                <h2 class="mb-6 text-3xl tracking-tight text-gray-900">Who Are We?</h2>
-                <p class="max-w-lg text-lg leading-relaxed text-gray-900">
+                <h2 class="mb-6 text-3xl tracking-tight text-ink">Who Are We?</h2>
+                <p class="max-w-lg text-lg leading-relaxed text-ink">
                     Aware Together is our amazing student team dedicated to fighting medical
                     misinformation and providing accurate health resources. Our contribution
                     connects directly with communities, creating a shield of medical truth through
@@ -34,7 +34,7 @@
             <div
                 class="flex flex-col items-center justify-center bg-white/80 p-10 backdrop-blur-sm lg:p-12"
             >
-                <h3 class="mb-6 text-2xl text-gray-900">Join Our Community</h3>
+                <h3 class="mb-6 text-2xl text-ink">Join Our Community</h3>
 
                 <div class="w-full max-w-72">
                     <LandingInstagramEmbed :url="String(instagramPosts[0])" />

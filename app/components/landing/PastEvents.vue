@@ -23,7 +23,7 @@
 </script>
 
 <template>
-    <section class="relative overflow-hidden bg-[#f7f1ff]/50 py-20">
+    <section class="relative overflow-hidden bg-surface/50 py-20">
         <img
             src="/images/landing/shape-gold.png"
             alt=""
@@ -34,8 +34,8 @@
         <UContainer class="relative flex flex-col gap-12">
             <div class="flex items-end justify-between gap-4">
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-3xl tracking-tight text-gray-900">Past Events</h2>
-                    <p class="text-lg text-gray-600">
+                    <h2 class="text-3xl tracking-tight text-ink">Past Events</h2>
+                    <p class="text-lg text-body">
                         Relive our recent community workshops and truth-seeking missions.
                     </p>
                 </div>
@@ -82,7 +82,7 @@
                         <div
                             v-for="n in 3"
                             :key="n"
-                            class="aspect-4/5 shadow-soft-md flex-1 animate-pulse rounded-md border border-gray-100 bg-white"
+                            class="aspect-4/5 shadow-soft-md flex-1 animate-pulse rounded-md border border-border bg-white"
                         />
                     </div>
                 </template>

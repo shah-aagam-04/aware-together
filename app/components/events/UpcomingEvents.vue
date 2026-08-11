@@ -27,12 +27,12 @@
             class="bg-brand pointer-events-none absolute top-20 right-20 size-64 rounded-full opacity-30 mix-blend-multiply blur-[32px]"
         />
         <div
-            class="pointer-events-none absolute bottom-10 left-10 size-48 rounded-full bg-[#365343] opacity-30 mix-blend-multiply blur-[20px]"
+            class="pointer-events-none absolute bottom-10 left-10 size-48 rounded-full bg-mint-dark opacity-30 mix-blend-multiply blur-[20px]"
         />
 
         <UContainer class="relative flex flex-col gap-10">
             <div class="flex flex-col items-center text-center">
-                <p class="pb-2 text-xs font-bold tracking-wide text-[#342781] uppercase">
+                <p class="pb-2 text-xs font-bold tracking-wide text-brand uppercase">
                     Join Our Journey
                 </p>
                 <div class="relative">
@@ -40,7 +40,7 @@
                         Upcoming Events
                     </h1>
                     <div
-                        class="absolute -bottom-2 left-1/2 h-1 w-12 -translate-x-1/2 rounded-full bg-[#c9ead4]"
+                        class="absolute -bottom-2 left-1/2 h-1 w-12 -translate-x-1/2 rounded-full bg-mint"
                     />
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <article
                     v-for="event in upcomingEvents"
                     :key="event.slug"
-                    class="shadow-soft-md flex flex-col rounded-lg border-t-4 bg-[#fdf8ff] p-6"
+                    class="shadow-soft-md flex flex-col rounded-lg border-t-4 bg-background p-6"
                     :class="event.accentClass"
                 >
                     <div class="relative mb-6 h-48 overflow-hidden rounded-sm">
@@ -63,23 +63,23 @@
                     </div>
 
                     <div class="mb-6 flex flex-1 flex-col gap-2">
-                        <h2 class="text-2xl text-[#1c1830]">{{ event.title }}</h2>
-                        <p class="text-base text-[#474551]">{{ event.description }}</p>
+                        <h2 class="text-2xl text-ink">{{ event.title }}</h2>
+                        <p class="text-base text-body">{{ event.description }}</p>
                         <ul class="mt-2 flex flex-col gap-2">
                             <li
-                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
+                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-body"
                             >
                                 <UIcon name="i-lucide-calendar" class="size-4 shrink-0" />
                                 {{ event.date }}
                             </li>
                             <li
-                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
+                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-body"
                             >
                                 <UIcon name="i-lucide-clock" class="size-4 shrink-0" />
                                 {{ event.time }}
                             </li>
                             <li
-                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-[#474551]"
+                                class="flex items-center gap-2 text-sm font-medium tracking-wide text-body"
                             >
                                 <UIcon name="i-lucide-map-pin" class="size-4 shrink-0" />
                                 {{ event.location }}

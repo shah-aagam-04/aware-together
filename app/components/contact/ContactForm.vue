@@ -57,14 +57,14 @@
         <!-- Form -->
         <form
             v-if="!submitted"
-            class="shadow-soft-md relative overflow-hidden rounded-md border-t-4 border-[#aeceb9] bg-white px-6 py-11 sm:px-10 lg:col-span-7"
+            class="shadow-soft-md relative overflow-hidden rounded-md border-t-4 border-mint bg-white px-6 py-11 sm:px-10 lg:col-span-7"
             @submit.prevent="onSubmit"
         >
             <div
-                class="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-[#cabffa] opacity-30 mix-blend-multiply"
+                class="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-lilac opacity-30 mix-blend-multiply"
             />
 
-            <h2 class="relative text-base text-[#342781]">Send a Message</h2>
+            <h2 class="relative text-base text-brand">Send a Message</h2>
 
             <p v-if="submitError" class="mt-4 text-sm text-red-600">
                 {{ submitError }}
@@ -84,7 +84,7 @@
                             autocomplete="name"
                             size="lg"
                             class="w-full"
-                            :ui="{ base: 'bg-[#fdf8ff]' }"
+                            :ui="{ base: 'bg-background' }"
                         />
                     </UFormField>
                     <UFormField
@@ -100,7 +100,7 @@
                             autocomplete="email"
                             size="lg"
                             class="w-full"
-                            :ui="{ base: 'bg-[#fdf8ff]' }"
+                            :ui="{ base: 'bg-background' }"
                         />
                     </UFormField>
                 </div>
@@ -112,7 +112,7 @@
                         :search-input="false"
                         size="lg"
                         class="w-full"
-                        :ui="{ base: 'bg-[#fdf8ff]' }"
+                        :ui="{ base: 'bg-background' }"
                     />
                 </UFormField>
 
@@ -128,7 +128,7 @@
                         :rows="4"
                         size="lg"
                         class="w-full"
-                        :ui="{ base: 'bg-[#fdf8ff]' }"
+                        :ui="{ base: 'bg-background' }"
                     />
                 </UFormField>
 
@@ -144,7 +144,7 @@
         <!-- Success -->
         <div
             v-else
-            class="shadow-soft-md flex flex-col items-center gap-4 rounded-md border-t-4 border-[#aeceb9] bg-white px-6 py-16 text-center sm:px-10 lg:col-span-7"
+            class="shadow-soft-md flex flex-col items-center gap-4 rounded-md border-t-4 border-mint bg-white px-6 py-16 text-center sm:px-10 lg:col-span-7"
         >
             <div
                 class="flex size-14 items-center justify-center rounded-full bg-mint/50"
@@ -160,21 +160,21 @@
         <!-- Sidebar -->
         <div class="flex flex-col gap-6 lg:col-span-5">
             <div
-                class="shadow-soft-md flex gap-4 rounded-md border-t-4 border-[#c9ead4] bg-[#f7f1ff] px-6 pt-7 pb-6"
+                class="shadow-soft-md flex gap-4 rounded-md border-t-4 border-mint bg-surface px-6 pt-7 pb-6"
             >
                 <div
-                    class="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#e4dfff]"
+                    class="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-alt"
                 >
-                    <UIcon name="i-lucide-mail" class="size-5 text-[#342781]" />
+                    <UIcon name="i-lucide-mail" class="size-5 text-brand" />
                 </div>
                 <div class="flex flex-col gap-2">
-                    <h3 class="text-base text-[#342781]">Email Us</h3>
-                    <p class="text-base text-[#474551]">
+                    <h3 class="text-base text-brand">Email Us</h3>
+                    <p class="text-base text-body">
                         We typically respond within 24-48 hours.
                     </p>
                     <a
                         href="mailto:awaretogether22@gmail.com"
-                        class="inline-flex items-center gap-2 text-base text-[#342781] hover:underline"
+                        class="inline-flex items-center gap-2 text-base text-brand hover:underline"
                     >
                         awaretogether22@gmail.com
                         <UIcon name="i-lucide-arrow-right" class="size-2.5" />
@@ -183,10 +183,10 @@
             </div>
 
             <div
-                class="shadow-soft-md flex flex-col gap-4 rounded-md border-t-4 border-[#cdc2fd] bg-[#f7f1ff] px-6 pt-7 pb-14"
+                class="shadow-soft-md flex flex-col gap-4 rounded-md border-t-4 border-border bg-surface px-6 pt-7 pb-14"
             >
-                <h3 class="text-base text-[#342781]">Connect Socially</h3>
-                <p class="text-base text-[#474551]">
+                <h3 class="text-base text-brand">Connect Socially</h3>
+                <p class="text-base text-body">
                     Follow our student-led journey and community impact.
                 </p>
                 <div class="flex flex-col gap-4 pt-2">
@@ -197,11 +197,11 @@
                         class="flex items-center gap-4 rounded-sm p-2 transition-colors hover:bg-white/60"
                     >
                         <span
-                            class="flex size-10 items-center justify-center rounded-full bg-[#e6deff] text-base text-[#564d81]"
+                            class="flex size-10 items-center justify-center rounded-full bg-surface-alt text-base text-body"
                         >
                             {{ social.abbr }}
                         </span>
-                        <span class="text-base text-[#1c1830]">{{ social.label }}</span>
+                        <span class="text-base text-ink">{{ social.label }}</span>
                     </NuxtLink>
                 </div>
             </div>

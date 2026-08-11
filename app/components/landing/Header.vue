@@ -14,7 +14,7 @@
     function navLinkClass(to: string) {
         return route.path === to
             ? 'text-brand font-semibold'
-            : 'hover:text-brand text-[#474551]'
+            : 'hover:text-brand text-body'
     }
 </script>
 
@@ -75,7 +75,7 @@
                         :to="link.to"
                         :class="navLinkClass(link.to)"
                         :aria-current="route.path === link.to ? 'page' : undefined"
-                        class="rounded-md px-4 py-3 text-base font-medium transition-colors hover:bg-[#f4f2fc]"
+                        class="rounded-md px-4 py-3 text-base font-medium transition-colors hover:bg-surface"
                         @click="isNaviOpen = false"
                     >
                         {{ link.label }}

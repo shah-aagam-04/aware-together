@@ -42,18 +42,18 @@
                 :href="url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="shadow-soft-md hover:shadow-soft-lg flex flex-col gap-4 rounded-md border border-gray-100 bg-white p-6 transition-shadow"
+                class="shadow-soft-md hover:shadow-soft-lg flex flex-col gap-4 rounded-md border border-border bg-white p-6 transition-shadow"
             >
                 <div class="flex items-center gap-3">
                     <div class="bg-brand flex size-9 items-center justify-center rounded-full">
                         <UIcon name="i-lucide-instagram" class="size-5 text-white" />
                     </div>
-                    <span class="text-sm font-bold text-gray-900">View this post on Instagram</span>
+                    <span class="text-sm font-bold text-ink">View this post on Instagram</span>
                 </div>
                 <div
-                    class="flex aspect-square w-full items-center justify-center rounded-sm bg-[#f7f1ff]"
+                    class="flex aspect-square w-full items-center justify-center rounded-sm bg-surface"
                 >
-                    <UIcon name="i-lucide-instagram" class="size-12 text-gray-300" />
+                    <UIcon name="i-lucide-instagram" class="size-12 text-muted" />
                 </div>
                 <span class="text-brand text-sm font-medium">Open on Instagram &rarr;</span>
             </a>

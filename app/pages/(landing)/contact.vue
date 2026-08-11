@@ -12,7 +12,7 @@
 </script>
 
 <template>
-    <div class="bg-[#fdf8ff] py-16">
+    <div class="bg-background py-16">
         <UContainer class="flex flex-col gap-16">
             <ContactHero />
             <ContactForm />

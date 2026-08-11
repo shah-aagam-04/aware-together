@@ -39,7 +39,7 @@ const metrics = [
                 <!-- Donation buttons -->
                 <div class="flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center">
                     <a
-                        href="https://venmo.com/aware-together"
+                        href="https://venmo.com/u/awaretogether"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="bg-brand hover:bg-brand-dark inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-base font-bold text-white transition-all hover:shadow-soft-lg sm:w-auto motion-safe:hover:-translate-y-0.5"
@@ -48,7 +48,7 @@ const metrics = [
                         Donate via Venmo
                     </a>
                     <a
-                        href="https://aware-together.cheddarup.com"
+                        href="http://my.cheddarup.com/c/donation-53642"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="bg-brand hover:bg-brand-dark inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-base font-bold text-white transition-all hover:shadow-soft-lg sm:w-auto motion-safe:hover:-translate-y-0.5"

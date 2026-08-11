@@ -14,7 +14,7 @@
 </script>
 
 <template>
-    <section class="relative overflow-hidden bg-[#fdf8ff] py-16">
+    <section class="relative overflow-hidden bg-background py-16">
         <img
             src="/images/blogs/shape-left.png"
             alt=""
@@ -40,7 +40,7 @@
                         :class="
                             activeCategory === category
                                 ? 'bg-brand text-white'
-                                : 'hover:border-brand hover:text-brand border border-[#c9c4d3] text-[#474551]'
+                                : 'hover:border-brand hover:text-brand border border-[#c9c4d3] text-body'
                         "
                         @click="activeCategory = category"
                     >
@@ -50,7 +50,7 @@
 
                 <NuxtLink
                     to="#"
-                    class="hover:border-brand hover:text-brand inline-flex items-center gap-2 self-start rounded-full border border-[#c9c4d3] px-4 py-2 text-sm font-medium tracking-wide text-[#474551] transition-colors sm:self-auto"
+                    class="hover:border-brand hover:text-brand inline-flex items-center gap-2 self-start rounded-full border border-[#c9c4d3] px-4 py-2 text-sm font-medium tracking-wide text-body transition-colors sm:self-auto"
                 >
                     All News
                     <UIcon name="i-lucide-arrow-right" class="size-3" />
@@ -71,13 +71,13 @@
 
                     <div class="flex flex-col gap-4">
                         <h1
-                            class="text-2xl tracking-tight text-[#1c1830] sm:text-[32px] sm:leading-10"
+                            class="text-2xl tracking-tight text-ink sm:text-[32px] sm:leading-10"
                         >
                             {{ featured.title }}
                         </h1>
                         <p
                             v-if="featured.excerpt"
-                            class="max-w-3xl text-base leading-7 text-[#474551] sm:text-lg"
+                            class="max-w-3xl text-base leading-7 text-body sm:text-lg"
                         >
                             {{ featured.excerpt }}
                         </p>
@@ -85,7 +85,7 @@
                             <UButton
                                 to="#"
                                 label="Learn More"
-                                class="rounded-full bg-[#1c1830] px-8 py-3 text-sm font-medium text-[#fdf8ff] hover:bg-[#2a2440]"
+                                class="rounded-full bg-ink px-8 py-3 text-sm font-medium text-background hover:bg-brand-dark"
                             />
                         </div>
                     </div>
@@ -108,12 +108,12 @@
                         </div>
                         <div class="flex min-w-0 flex-1 flex-col justify-between py-1">
                             <h2
-                                class="group-hover:text-brand line-clamp-3 text-xl tracking-wide text-[#1c1830] transition-colors sm:text-2xl sm:leading-8"
+                                class="group-hover:text-brand line-clamp-3 text-xl tracking-wide text-ink transition-colors sm:text-2xl sm:leading-8"
                             >
                                 {{ post.title }}
                             </h2>
                             <div
-                                class="flex items-center justify-between pt-2 text-xs font-bold text-[#787583]"
+                                class="flex items-center justify-between pt-2 text-xs font-bold text-muted"
                             >
                                 <span>{{ post.readTime }}</span>
                                 <span>{{ post.date }}</span>

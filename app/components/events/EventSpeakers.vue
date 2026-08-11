@@ -11,7 +11,7 @@
         <UContainer class="flex flex-col gap-10">
             <div class="flex flex-col items-center gap-4 text-center">
                 <span
-                    class="inline-flex items-center gap-2 rounded-full bg-[#c9ead4] px-4 py-1 text-xs font-bold tracking-wide text-[#304d3d] uppercase"
+                    class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-1 text-xs font-bold tracking-wide text-mint-dark uppercase"
                 >
                     <UIcon name="i-lucide-users" class="size-4" />
                     Featured Panel
@@ -23,7 +23,7 @@
                 <article
                     v-for="speaker in event.speakers"
                     :key="speaker.name"
-                    class="shadow-soft-md overflow-hidden rounded-lg border border-[#c9c4d3]/20 bg-[#f7f1ff]"
+                    class="shadow-soft-md overflow-hidden rounded-lg border border-border/20 bg-surface"
                 >
                     <div class="aspect-square w-full overflow-hidden">
                         <img
@@ -33,16 +33,16 @@
                         />
                     </div>
                     <div class="flex flex-col p-6">
-                        <h3 class="text-2xl text-[#1c1830]">{{ speaker.name }}</h3>
-                        <p class="mt-1 text-sm font-medium tracking-wide text-[#61578b]">
+                        <h3 class="text-2xl text-ink">{{ speaker.name }}</h3>
+                        <p class="mt-1 text-sm font-medium tracking-wide text-muted">
                             {{ speaker.role }}
                         </p>
-                        <p class="mt-3 text-base leading-relaxed text-[#474551]">
+                        <p class="mt-3 text-base leading-relaxed text-body">
                             {{ speaker.bio }}
                         </p>
                         <NuxtLink
                             to="#"
-                            class="mt-4 inline-flex items-center gap-1 text-sm font-medium tracking-wide text-[#342781] hover:underline"
+                            class="mt-4 inline-flex items-center gap-1 text-sm font-medium tracking-wide text-brand hover:underline"
                         >
                             View Profile
                             <UIcon name="i-lucide-arrow-right" class="size-3" />

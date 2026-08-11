@@ -17,7 +17,7 @@
                 >
                     Empowering<br />Communities...
                 </h1>
-                <p class="text-lg text-gray-200">
+                <p class="text-lg text-white/80">
                     Your contribution empowers our student team to fight medical misinformation and
                     provide accurate health resources.
                 </p>

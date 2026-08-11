@@ -1,5 +1,5 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-[#fdf8ff] font-sans text-gray-900">
+    <div class="flex min-h-screen flex-col bg-background font-sans text-ink">
         <LandingHeader />
         <main class="flex-1">
             <slot />
