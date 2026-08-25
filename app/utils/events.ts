@@ -50,10 +50,10 @@ export const events: EventDetail[] = [
         accentClass: 'border-t-[#c9ead4]',
         description:
             'Join our community events to fight medical misinformation and promote holistic health.',
-        date: 'August 17, 2024',
+        date: 'August 22, 2026',
         time: '7:00 PM - 9:00 PM',
         location: 'Downtown Community Center',
-        metaDate: 'AUG 17, 2024',
+        metaDate: 'AUG 22, 2026',
         metaTime: '19:00 - 21:00',
         metaLocation: 'COMMUNITY CENTER',
         heroSummary:
@@ -81,11 +81,11 @@ export const events: EventDetail[] = [
         ],
         whoShouldAttend:
             'Anyone interested in community health, students, caregivers, and neighbors who want practical tools for wellness and fact-checking.',
-        detailDate: 'Saturday, August 17, 2024',
+        detailDate: 'Saturday, August 22, 2026',
         detailTime: '7:00 PM - 9:00 PM EST',
         detailLocation: ['Downtown Community Center', '450 Main Street, Cityville'],
         registerLabel: 'Register for Workshop',
-        registrationCloses: 'Registration closes Aug 15.',
+        registrationCloses: 'Registration closes Aug 20.',
         additionalDetails:
             'Street parking is available nearby. Please arrive 10 minutes early. Light refreshments will be provided.',
         speakers: [
@@ -117,10 +117,10 @@ export const events: EventDetail[] = [
         badgeClass: 'bg-[#ffe7b0] text-[#8b6c1a]',
         accentClass: 'border-t-[#efcb76]',
         description: 'Learn how to navigate complex medical information safely and confidently.',
-        date: 'September 5, 2024',
+        date: 'September 12, 2026',
         time: '6:00 PM - 8:00 PM',
         location: 'Main Library Auditorium',
-        metaDate: 'SEP 5, 2024',
+        metaDate: 'SEP 12, 2026',
         metaTime: '18:00 - 20:00',
         metaLocation: 'MAIN LIBRARY',
         heroSummary:
@@ -151,11 +151,11 @@ export const events: EventDetail[] = [
         ],
         whoShouldAttend:
             'This event is highly recommended for young adults transitioning to managing their own healthcare, caregivers assisting family members, and anyone looking to feel more confident when interacting with the medical system. No prior medical knowledge is necessary.',
-        detailDate: 'Thursday, September 5, 2024',
+        detailDate: 'Saturday, September 12, 2026',
         detailTime: '6:00 PM - 8:00 PM EST',
         detailLocation: ['Main Library Auditorium', '123 Education Way, Cityville'],
         registerLabel: 'Register for Seminar',
-        registrationCloses: 'Registration closes Sept 3.',
+        registrationCloses: 'Registration closes Sept 10.',
         additionalDetails:
             'Parking is available in the Main Library garage. Please arrive 15 minutes early for check-in. Light refreshments will be provided.',
         speakers: [
@@ -188,10 +188,10 @@ export const events: EventDetail[] = [
         accentClass: 'border-t-[#c9ead4]',
         description:
             'A casual meetup for students to discuss mental health and peer support strategies.',
-        date: 'September 12, 2024',
+        date: 'September 26, 2026',
         time: '4:00 PM - 5:30 PM',
         location: 'City Park Pavilion',
-        metaDate: 'SEP 12, 2024',
+        metaDate: 'SEP 26, 2026',
         metaTime: '16:00 - 17:30',
         metaLocation: 'CITY PARK',
         heroSummary:
@@ -220,11 +220,11 @@ export const events: EventDetail[] = [
         ],
         whoShouldAttend:
             'Students, young adults, and peer mentors interested in mental health advocacy and community support. No prior experience required.',
-        detailDate: 'Thursday, September 12, 2024',
+        detailDate: 'Saturday, September 26, 2026',
         detailTime: '4:00 PM - 5:30 PM EST',
         detailLocation: ['City Park Pavilion', '88 Park Avenue, Cityville'],
         registerLabel: 'Register for Meetup',
-        registrationCloses: 'Registration closes Sept 10.',
+        registrationCloses: 'Registration closes Sept 24.',
         additionalDetails:
             'Meet at the pavilion entrance. Bring a water bottle and a blanket if you prefer. Light snacks will be provided.',
         speakers: [

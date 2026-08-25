@@ -15,7 +15,7 @@
                 <h1
                     class="text-4xl leading-tight tracking-tight text-white sm:text-5xl"
                 >
-                    Empowering<br />Communities...
+                    Fighting Medical<br />Misinformation Together
                 </h1>
                 <p class="text-lg text-white/80">
                     Your contribution empowers our student team to fight medical misinformation and
@@ -24,7 +24,7 @@
                 <div class="flex flex-wrap gap-4 pt-2">
                     <UButton
                         to="#"
-                        label="Aware Together"
+                        label="Join the Movement"
                         class="bg-gold hover:bg-gold-dark text-brand rounded-full px-8 py-3 text-base font-bold"
                     />
                     <UButton

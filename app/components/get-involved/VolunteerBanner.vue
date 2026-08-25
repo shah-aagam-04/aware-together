@@ -14,8 +14,9 @@
             </h1>
 
             <p class="max-w-2xl text-base text-body">
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh
-                euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
+                Join our student-led team in the fight against medical misinformation. Whether
+                you research health claims, write fact-checks, or organize community workshops,
+                your time helps build a more health-literate world.
             </p>
 
             <UButton

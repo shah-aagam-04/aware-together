@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const metrics = [
-    { icon: 'i-lucide-users', value: '10k+', label: 'People Reached' },
-    { icon: 'i-lucide-heart-handshake', value: '50+', label: 'Community Events' },
-    { icon: 'i-lucide-file-check', value: '100+', label: 'Fact-Checked Articles' },
+    { icon: 'i-lucide-users', value: 'Education', label: 'Community Workshops' },
+    { icon: 'i-lucide-heart-handshake', value: 'Outreach', label: 'Health Literacy Events' },
+    { icon: 'i-lucide-file-check', value: 'Research', label: 'Fact-Checked Resources' },
 ]
 </script>
 
